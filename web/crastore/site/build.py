@@ -61,6 +61,34 @@ PAGES = [
 ]
 BY_KEY = {p["key"]: p for p in PAGES}
 
+# 各ページの英字見出し（ページ上部に大きく表示）
+EN = {"building": "BUILDING", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
+      "rust-proofing": "RUST PROOFING", "deodorize": "DEODORIZE", "company": "COMPANY", "contact": "CONTACT"}
+
+# ▼写真：WordPressの「メディア」にアップロードした画像のURLを入れると、その場所に写真が入ります。
+#   空のままなら、写真の代わりにデザインされた図版を表示します（空白にはなりません）。
+#   hero は複数枚入れると自動でスライドショーになります（3〜5枚、横長がおすすめ）。
+PHOTOS = {
+    "hero": [],
+    "message": "",
+    "building": "",
+    "ship-interior": "",
+    "rust-proofing": "",
+    "deodorize": "",
+    "fire-insurance": "",
+    "company": "",
+}
+
+# ▼お知らせ（新しいものを上に）。(日付, 区分, 本文, リンク先ページのキー or None)
+NEWS = [
+    ("2026.12", "お知らせ", "ホームページをリニューアルしました。事業ごとにページを分け、見やすくしました。", None),  # 要確認: 公開日に合わせて日付を変更
+    ("2026.11", "新サービス", "錆止め施工を始めました。1㎡あたり5,500円（税込6,050円）、錆止めだけのご依頼もお受けします。", "rust-proofing"),  # 要確認: 開始日
+]
+
+# ▼施工事例（写真がそろったら追加）。1件あると、トップページに「施工事例」欄が自動で表示されます。
+#   dict(photo="画像URL", tag="建築", title="〇〇市 戸建て 外壁の補修", meta=["外壁補修", "大阪府〇〇市"])
+WORKS = []
+
 ICONS = {
     "building": '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
     "ship-interior": '<path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/>',
@@ -78,6 +106,69 @@ def url(key):
 def icon(name):
     return ('<span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
+
+
+def photo(key, alt=""):
+    """写真があれば写真、なければアイコンと英字の図版"""
+    src = PHOTOS.get(key) or ""
+    if src:
+        return f'<figure class="ph"><img src="{src}" alt="{alt}" loading="lazy"></figure>'
+    ic = ICONS.get(key, ICONS["building"])
+    label = EN.get(key, "CRASTORE")
+    return ('<figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{ic}</svg><span>{label}</span></figure>')
+
+
+def hero_slides():
+    imgs = PHOTOS["hero"]
+    if not imgs:
+        return ""
+    n, per = len(imgs), 6
+    total = n * per
+    fade = 1.5 / total * 100
+    show = per / total * 100
+    css = (f"#crastore-lp .hero-slides span{{animation:clFade {total}s infinite}}"
+           f"@keyframes clFade{{0%{{opacity:0}}{fade:.2f}%{{opacity:1}}{show:.2f}%{{opacity:1}}{show + fade:.2f}%{{opacity:0}}100%{{opacity:0}}}}")
+    css += "".join(f"#crastore-lp .hero-slides span:nth-child({i + 1}){{animation-delay:{i * per}s}}" for i in range(n))
+    spans = "".join(f'<span style="background-image:url(\'{u}\')"></span>' for u in imgs)
+    return f'<style>{css}</style><div class="hero-slides" aria-hidden="true">{spans}</div>'
+
+
+def news():
+    rows = []
+    for date, cat, text, key in NEWS:
+        body = f'<a href="{url(key)}">{text}</a>' if key else text
+        rows.append(f'        <li><time>{date}</time><span class="cat-tag">{cat}</span><p>{body}</p></li>')
+    return "\n".join(rows)
+
+
+def works():
+    if not WORKS:
+        return "<!-- 施工事例：build.py の WORKS に追加すると、ここに表示されます -->"
+    cards = []
+    for w in WORKS:
+        meta = "".join(f"<span>{m}</span>" for m in w.get("meta", []))
+        cards.append(f'''        <article class="case reveal"><img src="{w["photo"]}" alt="{w["title"]}" loading="lazy">
+          <p class="case-tag">{w["tag"]}</p><h3>{w["title"]}</h3><p class="case-meta">{meta}</p></article>''')
+    return f'''<section class="soft" id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <p class="sec-label">Works</p>
+      <h2 class="sec-title" id="worksTitle">施工事例</h2>
+      <div class="case-grid">
+{chr(10).join(cards)}
+      </div>
+    </div>
+  </section>'''
+
+
+def toc(body):
+    """下層ページ：見出しから「このページの内容」リンクを自動で作る"""
+    items = re.findall(r'<section[^>]*\bid="([a-z-]+)"[^>]*>\s*<div class="wrap">\s*<p class="sec-label">[^<]*</p>\s*<h2 class="sec-title"[^>]*>(.*?)</h2>', body, re.S)
+    items = [(i, re.sub(r"<[^>]+>", "", t)) for i, t in items if i not in ("contact", "top")]
+    if len(items) < 2:
+        return ""
+    links = "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items)
+    return f'<nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol>{links}</ol></div></nav>'
 
 
 def line_cta(text="ちょっと聞きたいだけなら、LINEでも気軽にどうぞ。"):
@@ -268,7 +359,12 @@ def jsonld(page):
 
 
 def crumb(page):
-    return (f'<nav class="crumb" aria-label="パンくずリスト"><a href="{SITE}/">ホーム</a>'
+    en = EN.get(page["key"])
+    big = f'<p class="hero-en" aria-hidden="true">{en}</p>' if en else ""
+    bg = ""
+    if PHOTOS.get(page["key"]):
+        bg = f'<div class="sub-bg" aria-hidden="true" style="background-image:url(\'{PHOTOS[page["key"]]}\')"></div>'
+    return bg + big + (f'<nav class="crumb" aria-label="パンくずリスト"><a href="{SITE}/">ホーム</a>'
             f'<span aria-hidden="true">›</span><span>{page["name"]}</span></nav>')
 
 
@@ -297,6 +393,14 @@ def expand(body, page):
             return flow(*args)
         if name == "crumb":
             return crumb(page)
+        if name == "photo":
+            return photo(args[0], args[1] if len(args) > 1 else "")
+        if name == "heroslides":
+            return hero_slides()
+        if name == "news":
+            return news()
+        if name == "works":
+            return works()
         if name in ("tel", "tellink", "hours", "lineurl", "lineimg", "instagram"):
             return {"tel": TEL, "tellink": TEL_LINK, "hours": HOURS, "lineurl": LINE,
                     "lineimg": LINE_IMG, "instagram": INSTAGRAM}[name]
@@ -314,6 +418,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
 
 def render(page):
     body = expand((SRC / "pages" / f"{page['key']}.html").read_text(encoding="utf-8"), page)
+    if page["key"] != "home":
+        first_end = body.index("</section>") + len("</section>")
+        body = body[:first_end] + "\n\n  " + toc(body) + body[first_end:]
     where = (f"{SITE}/{page['slug']}/" if page["slug"] else f"{SITE}/（設定 → 表示設定 →「ホームページ」に指定）")
     note = f'''<!-- ============================================================
   株式会社Crastore ホームページ ／ {page["name"]}

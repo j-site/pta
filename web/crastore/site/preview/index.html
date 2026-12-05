@@ -631,6 +631,179 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .sticky-cta a { white-space: nowrap; }
 #crastore-lp .sticky-cta .sub { letter-spacing: 0; }
 @media (max-width: 360px) { #crastore-lp .sticky-cta a { font-size: 14px; padding: 11px 4px; } #crastore-lp .sticky-cta .sub { font-size: 10px; } }
+
+/* =====================================================================
+   2026年12月 参考サイトの構成に合わせたデザイン
+   英字の大見出し＋日本語の小見出し／写真と文章の交互配置／濃色の「強み」
+   ===================================================================== */
+#crastore-lp .sec-label {
+  font-size: clamp(36px, 5.6vw, 64px); letter-spacing: .03em; line-height: 1.05;
+  color: var(--ink); gap: 0; display: block;
+}
+#crastore-lp .sec-label::after { display: none; }
+#crastore-lp .sec-label::before {
+  content: ""; display: block; width: 28px; height: 4px; background: var(--accent); margin-bottom: 14px;
+}
+#crastore-lp .sec-title { font-size: clamp(19px, 2.2vw, 25px); margin: 12px 0 16px; color: var(--ink-soft); }
+#crastore-lp .contact .sec-label, #crastore-lp .strength .sec-label { color: #fff; }
+#crastore-lp .contact .sec-label::before { margin: 0 auto 14px; }
+#crastore-lp .contact .sec-title, #crastore-lp .strength .sec-title { color: #dfe3e8; }
+#crastore-lp section { padding: 96px 0; }
+
+/* ヒーロー（トップ） */
+#crastore-lp .hero-main { min-height: min(92vh, 860px); display: flex; align-items: center; padding: 120px 0 96px; }
+#crastore-lp .hero-main .wrap { width: 100%; }
+#crastore-lp .hero-main h1 { font-size: clamp(34px, 6.2vw, 68px); }
+#crastore-lp .hero-en-sub {
+  margin-top: 14px; font-family: var(--font-en); font-weight: 700; font-size: clamp(12px, 1.3vw, 15px);
+  letter-spacing: .2em; color: #9aa3ae; text-transform: uppercase;
+}
+#crastore-lp .hero-slides { position: absolute; inset: 0; z-index: 0; }
+#crastore-lp .hero-slides span { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; }
+#crastore-lp .hero-slides span:first-child { opacity: 1; }
+#crastore-lp .hero-slides::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(14,17,21,.88) 0%, rgba(14,17,21,.62) 55%, rgba(14,17,21,.35) 100%);
+}
+#crastore-lp .scroll-cue {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1;
+  font-family: var(--font-en); font-weight: 700; font-size: 11px; letter-spacing: .3em; color: #9aa3ae !important;
+  padding-bottom: 46px;
+}
+#crastore-lp .scroll-cue::after {
+  content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 38px; background: rgba(255,255,255,.35);
+  animation: clCue 2s ease-in-out infinite;
+}
+@keyframes clCue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+/* お知らせ */
+#crastore-lp .news-sec { padding: 72px 0; }
+#crastore-lp .news-wrap { display: grid; grid-template-columns: 300px 1fr; gap: 24px 48px; align-items: start; }
+#crastore-lp .news-list { border-top: 1px solid var(--line); }
+#crastore-lp .news-list li {
+  display: grid; grid-template-columns: auto auto 1fr; gap: 6px 18px; align-items: baseline;
+  padding: 20px 4px; border-bottom: 1px solid var(--line);
+}
+#crastore-lp .news-list time { font-family: var(--font-en); font-weight: 700; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+#crastore-lp .cat-tag { font-size: 12px; font-weight: 700; color: var(--accent-deep); border: 1px solid rgba(179,93,0,.45); border-radius: 4px; padding: 1px 10px; white-space: nowrap; }
+#crastore-lp .news-list p { font-size: 15.5px; line-height: 1.75; }
+#crastore-lp .news-list a { text-decoration: underline; text-underline-offset: 3px; }
+#crastore-lp .news-list a:hover { color: var(--accent-deep); }
+
+/* 写真（写真がないときは図版） */
+#crastore-lp .ph { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg-soft); }
+#crastore-lp .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#crastore-lp .ph-empty {
+  display: grid; place-items: center; align-content: center; gap: 14px; color: var(--accent);
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(circle at 75% 20%, rgba(240,131,0,.25), transparent 55%),
+    linear-gradient(150deg, #1b2129, #2a323d);
+}
+#crastore-lp .ph-empty svg { width: 34%; max-width: 150px; height: auto; }
+#crastore-lp .ph-empty span { font-family: var(--font-en); font-weight: 800; font-size: clamp(13px, 1.4vw, 16px); letter-spacing: .3em; color: rgba(255,255,255,.55); }
+
+/* もっと見るボタン */
+#crastore-lp .read-more {
+  display: inline-flex; align-items: center; gap: 14px; margin-top: 22px;
+  font-weight: 700; font-size: 15px; color: var(--ink) !important;
+  border-bottom: 2px solid var(--ink); padding: 4px 2px 8px; transition: color .2s, border-color .2s, gap .2s;
+}
+#crastore-lp .read-more::after { content: "→"; font-family: var(--font-en); }
+#crastore-lp .read-more:hover { color: var(--accent-deep) !important; border-color: var(--accent); gap: 20px; }
+
+/* メッセージ（文章＋写真） */
+#crastore-lp .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+#crastore-lp .split-text > p:not(.sec-label) { color: var(--ink-soft); margin-top: 12px; }
+
+/* 事業：タイル＋交互配置 */
+#crastore-lp .biz-tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+#crastore-lp .biz-tiles a {
+  display: flex; flex-direction: column; gap: 4px; height: 100%;
+  border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; font-weight: 700; font-size: 16px; line-height: 1.5;
+  transition: border-color .2s, background .2s;
+}
+#crastore-lp .biz-tiles a:hover { border-color: var(--accent); background: #fffaf3; }
+#crastore-lp .biz-tiles span { font-family: var(--font-en); font-weight: 800; font-size: 22px; color: var(--accent-deep); }
+#crastore-lp .biz-tiles em, #crastore-lp .eyebrow em {
+  font-style: normal; font-family: var(--font-en); font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  background: var(--accent-deep); color: #fff; border-radius: 4px; padding: 1px 7px; margin-left: 8px; vertical-align: 2px;
+}
+#crastore-lp .feature { margin-top: 72px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; scroll-margin-top: calc(var(--header-h) + 24px); }
+#crastore-lp .feature:nth-of-type(even) .ph { order: 2; }
+#crastore-lp .eyebrow { font-family: var(--font-en); font-weight: 800; font-size: 13px; letter-spacing: .2em; color: var(--accent-deep); }
+#crastore-lp .feature h3 { font-family: var(--font-head); font-size: clamp(24px, 3vw, 32px); font-weight: 800; letter-spacing: .04em; line-height: 1.5; margin-top: 6px; }
+#crastore-lp .feature-sub { margin-top: 6px; font-weight: 700; color: var(--ink-soft); }
+#crastore-lp .feature-body > p:not(.eyebrow):not(.feature-sub) { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
+#crastore-lp .feature-price { font-weight: 700; color: var(--ink) !important; }
+#crastore-lp .feature-price b { font-family: var(--font-en); font-size: 28px; color: var(--accent-deep); }
+#crastore-lp .feature-price small { color: var(--muted); font-weight: 500; }
+#crastore-lp #business .ins-banner { margin-top: 72px; }
+
+/* 強み（濃色） */
+#crastore-lp .strength { position: relative; background: #14171c; color: #fff; overflow: hidden; }
+#crastore-lp .strength::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+#crastore-lp .strength .wrap { position: relative; }
+#crastore-lp .str-list { margin-top: 36px; display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,.14); }
+#crastore-lp .str-list li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: start; padding: 32px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+#crastore-lp .str-list .n { font-family: var(--font-en); font-weight: 800; font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--accent); }
+#crastore-lp .str-list h3 { font-family: var(--font-head); font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: .04em; line-height: 1.55; color: #fff; }
+#crastore-lp .str-list p { margin-top: 8px; color: #b9c0c9; font-size: 15.5px; max-width: 44em; }
+
+/* 施工事例カード */
+#crastore-lp .case-tag { padding: 14px 18px 0; font-size: 12px; font-weight: 700; color: var(--accent-deep); }
+#crastore-lp .case h3 { padding-top: 4px; }
+#crastore-lp .case-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+#crastore-lp .case-meta span { font-size: 12px; background: var(--bg-soft); border-radius: 4px; padding: 2px 8px; }
+
+/* 下層ページ：大きな英字・写真背景・目次 */
+#crastore-lp .sub-hero { padding: 132px 0 80px; }
+#crastore-lp .hero-en {
+  position: absolute; right: 24px; bottom: -0.18em; z-index: 0; pointer-events: none;
+  font-family: var(--font-en); font-weight: 800; font-size: clamp(56px, 11vw, 150px); line-height: 1;
+  letter-spacing: .02em; color: rgba(255,255,255,.06); white-space: nowrap;
+}
+#crastore-lp .sub-hero .hero-inner { position: static; }
+#crastore-lp .sub-hero .hero-inner > *:not(.hero-en):not(.sub-bg) { position: relative; z-index: 1; }
+#crastore-lp .sub-bg { position: absolute; inset: 0; z-index: 0; background: center / cover no-repeat; }
+#crastore-lp .sub-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,17,21,.9), rgba(14,17,21,.6)); }
+#crastore-lp .toc { background: #fff; border-bottom: 1px solid var(--line); padding: 22px 0; }
+#crastore-lp .toc .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+#crastore-lp .toc-h { font-family: var(--font-en); font-weight: 800; font-size: 12px; letter-spacing: .25em; color: var(--accent-deep); }
+#crastore-lp .toc ol { display: flex; flex-wrap: wrap; gap: 8px 10px; counter-reset: tc; }
+#crastore-lp .toc li a {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-soft) !important;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; transition: border-color .2s, color .2s;
+}
+#crastore-lp .toc li a::before { counter-increment: tc; content: "0" counter(tc); font-family: var(--font-en); font-size: 11px; color: var(--accent-deep); }
+#crastore-lp .toc li a:hover { border-color: var(--accent); color: var(--accent-deep) !important; }
+
+@media (max-width: 1080px) {
+  #crastore-lp section { padding: 72px 0; }
+  #crastore-lp .hero-main { min-height: 0; padding: 112px 0 96px; }
+  #crastore-lp .sub-hero { padding: 108px 0 64px; }
+}
+@media (max-width: 900px) {
+  #crastore-lp .news-wrap, #crastore-lp .split { grid-template-columns: 1fr; gap: 24px; }
+  #crastore-lp .feature { grid-template-columns: 1fr; gap: 22px; margin-top: 56px; }
+  #crastore-lp .feature:nth-of-type(even) .ph { order: 0; }
+  #crastore-lp .biz-tiles { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #crastore-lp section { padding: 60px 0; }
+  #crastore-lp .news-list li { grid-template-columns: auto 1fr; }
+  #crastore-lp .news-list p { grid-column: 1 / -1; }
+  #crastore-lp .str-list li { grid-template-columns: 1fr; gap: 8px; padding: 26px 0; }
+  #crastore-lp .toc ol { gap: 8px; }
+  #crastore-lp .toc li a { font-size: 13px; padding: 5px 12px; }
+}
+#crastore-lp .biz-tiles em { align-self: flex-start; margin-left: 0; margin-top: 2px; }
+@media (max-width: 1080px) { #crastore-lp .scroll-cue { display: none; } #crastore-lp .hero-main { padding-bottom: 64px; } }
 </style>
 
 <div id="crastore-lp">
@@ -659,19 +832,15 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 <main>
 
   <!-- Hero -->
-  <section class="hero" id="top" aria-labelledby="heroTitle">
+  <section class="hero hero-main" id="top" aria-labelledby="heroTitle">
+    
     <div class="wrap hero-inner">
       <p class="hero-tag">大阪・船場の建設会社</p>
       <h1 id="heroTitle">建物も、船も、<br><span class="accent">室内の空気も。</span></h1>
+      <p class="hero-en-sub">Building ／ Marine ／ Rust Proofing ／ Deodorize</p>
       <p class="hero-lead">
-        建物の改修・修繕、船の内装・外装工事、錆止め、室内の除菌・消臭。
         「どこに頼めばいいか分からない」工事を、写真1枚からお引き受けします。
       </p>
-      <a class="hero-news" href="rust-proofing.html">
-        <span class="new">NEW</span>
-        <span class="t">錆止め施工はじめました</span>
-        <span class="p">5,500円<small>／㎡（税込6,050円）</small></span>
-      </a>
       <div class="hero-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="btn-tel-hero" href="tel:05037003996">
@@ -685,37 +854,91 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
         <span><span class="ck" aria-hidden="true">✓</span>LINEでも相談できます</span>
       </p>
     </div>
+    <a class="scroll-cue" href="#news" aria-label="下へスクロール">SCROLL</a>
   </section>
 
-  <!-- 事業 -->
+  <!-- News -->
+  <section class="news-sec" id="news" aria-labelledby="newsTitle">
+    <div class="wrap news-wrap">
+      <div>
+        <p class="sec-label">News</p>
+        <h2 class="sec-title" id="newsTitle">お知らせ</h2>
+      </div>
+      <ul class="news-list">
+        <li><time>2026.12</time><span class="cat-tag">お知らせ</span><p>ホームページをリニューアルしました。事業ごとにページを分け、見やすくしました。</p></li>
+        <li><time>2026.11</time><span class="cat-tag">新サービス</span><p><a href="rust-proofing.html">錆止め施工を始めました。1㎡あたり5,500円（税込6,050円）、錆止めだけのご依頼もお受けします。</a></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Message -->
+  <section class="soft" id="message" aria-labelledby="msgTitle">
+    <div class="wrap split">
+      <div class="split-text reveal">
+        <p class="sec-label">Message</p>
+        <h2 class="sec-title" id="msgTitle">「どこに頼めばいいか分からない」を、<br>なくしたい。</h2>
+        <p>壁のキズ一か所、船室の床、階段の錆、部屋に染みついた臭い。どれも暮らしや仕事の困りごとなのに、頼める先が見つかりにくい工事です。</p>
+        <p>Crastore（クラストア）は、建築の改修で培った技術と多工種の職人ネットワークで、そうした工事をひとつの窓口でお引き受けしています。他社で断られた工事も、まずはお話を聞かせてください。</p>
+        <a class="read-more" href="company.html">会社概要を見る</a>
+      </div>
+      <div class="reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><span>CRASTORE</span></figure></div>
+    </div>
+  </section>
+
+  <!-- Business -->
   <section id="business" aria-labelledby="bizTitle">
     <div class="wrap">
-      <p class="sec-label">Business</p>
-      <h2 class="sec-title" id="bizTitle">ご相談の内容から選んでください</h2>
-      <div class="cats">
-        <a class="cat reveal" href="building.html">
-          <div class="cat-head"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><div><p class="cat-num">01</p><h3>建築工事・リフォーム</h3></div></div>
-          <p>改修・リフォーム、水まわり、原状回復、壁一か所の補修まで。他社で断られた工事もご相談ください。</p>
-          <span class="cat-more">建築工事について →</span>
-        </a>
-        <a class="cat reveal" href="ship-interior.html">
-          <div class="cat-head"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg></span><div><p class="cat-num">02</p><h3>船の内装・外装工事</h3></div></div>
-          <p>船室の床・壁・天井の張り替え、収納の取り付けから、船の外部の工事まで。湿気や揺れなど船の条件に合わせて施工します。</p>
-          <span class="cat-more">船の内装工事について →</span>
-        </a>
-        <a class="cat is-new reveal" href="rust-proofing.html">
-          <span class="cat-badge">NEW</span>
-          <div class="cat-head"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><p class="cat-num">03</p><h3>錆止め</h3></div></div>
-          <p>錆を塗料で覆うのではなく、錆そのものを変化させて再発を抑えます。錆止めだけのご依頼OK。</p>
-          <p class="cat-price"><b>5,500</b>円／㎡ <small>（税込6,050円）</small></p>
-          <span class="cat-more">錆止めについて →</span>
-        </a>
-        <a class="cat reveal" href="deodorize.html">
-          <div class="cat-head"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><div><p class="cat-num">04</p><h3>室内の除菌・消臭</h3></div></div>
-          <p>タバコ・ペット・カビなど、通常の清掃では取れない臭い。退去後の部屋やご事情のある現場もご相談ください。</p>
-          <span class="cat-more">除菌・消臭について →</span>
-        </a>
+      <p class="sec-label">Our Business</p>
+      <h2 class="sec-title" id="bizTitle">4つの事業</h2>
+      <ul class="biz-tiles">
+        <li><a href="#biz-01"><span>01</span>建築工事・リフォーム</a></li>
+        <li><a href="#biz-02"><span>02</span>船の内装・外装工事</a></li>
+        <li><a href="#biz-03"><span>03</span>錆止め<em>NEW</em></a></li>
+        <li><a href="#biz-04"><span>04</span>室内の除菌・消臭</a></li>
+      </ul>
+
+      <div class="feature reveal" id="biz-01">
+        <figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg><span>BUILDING</span></figure>
+        <div class="feature-body">
+          <p class="eyebrow">BUSINESS 01</p>
+          <h3>建築工事・リフォーム</h3>
+          <p class="feature-sub">壁のキズ1枚から、他社で断られた工事まで。</p>
+          <p>住宅・店舗・賃貸物件の改修、水まわり、原状回復、部分補修。解体から仕上げまで、多工種の職人ネットワークでまとめてお引き受けします。</p>
+          <a class="read-more" href="building.html">建築工事について</a>
+        </div>
       </div>
+      <div class="feature reveal" id="biz-02">
+        <figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg><span>MARINE</span></figure>
+        <div class="feature-body">
+          <p class="eyebrow">BUSINESS 02</p>
+          <h3>船の内装・外装工事</h3>
+          <p class="feature-sub">船室の床・壁・天井から、船の外まわりまで。</p>
+          <p>湿気・塩分・揺れ・曲面。建物とは違う船の条件に合わせて、材料の選定と固定方法を考えて施工します。一か所の補修からご相談いただけます。</p>
+          <a class="read-more" href="ship-interior.html">船の内装工事について</a>
+        </div>
+      </div>
+      <div class="feature reveal" id="biz-03">
+        <figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>RUST PROOFING</span></figure>
+        <div class="feature-body">
+          <p class="eyebrow">BUSINESS 03 <em>NEW</em></p>
+          <h3>錆止め</h3>
+          <p class="feature-sub">錆を隠すのではなく、錆そのものを変える。</p>
+          <p>錆止め剤と塗装で覆う一般的な方法とは違い、錆を変化させて安定させ、再発を抑えます。錆止めだけのご依頼OK。</p>
+          <p class="feature-price"><b>5,500</b>円／㎡ <small>（税込6,050円）</small></p>
+          <a class="read-more" href="rust-proofing.html">錆止めについて</a>
+        </div>
+      </div>
+      <div class="feature reveal" id="biz-04">
+        <figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg><span>DEODORIZE</span></figure>
+        <div class="feature-body">
+          <p class="eyebrow">BUSINESS 04</p>
+          <h3>室内の除菌・消臭</h3>
+          <p class="feature-sub">染みついた臭いと、見えない汚れに。</p>
+          <p>タバコ・ペット・カビなど、通常の清掃では取れない臭い。原因と建材の状態を確認し、必要なら壁紙や床の張り替えまで一度にお引き受けします。</p>
+          <a class="read-more" href="deodorize.html">除菌・消臭について</a>
+        </div>
+      </div>
+
       <div class="ins-banner reveal">
         <div>
           <p class="t">台風・大雨で壊れた屋根や外壁は、<br>火災保険の対象になることがあります。</p>
@@ -726,58 +949,38 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
   </section>
 
-  <!-- 選ばれる理由 -->
-  <section class="soft" id="reasons" aria-labelledby="reasonTitle">
+  <!-- Strength -->
+  <section class="strength" id="strength" aria-labelledby="strTitle">
     <div class="wrap">
-      <p class="sec-label">Why Crastore</p>
-      <h2 class="sec-title" id="reasonTitle">Crastoreに頼む、3つの理由</h2>
-      <ul class="reasons">
+      <p class="sec-label">Strength</p>
+      <h2 class="sec-title" id="strTitle">Crastoreの強み</h2>
+      <ol class="str-list">
         <li class="reveal">
           <span class="n">01</span>
-          <h3>他社で断られた工事も、<br>まず聞きます</h3>
-          <p>「小さすぎる」「工種がまたがる」と断られた工事も、多工種の職人ネットワークで対応します。難しい場合は理由を正直にお伝えします。</p>
+          <div>
+            <h3>他社で断られた工事も、まず聞きます</h3>
+            <p>「小さすぎる」「工種がまたがる」と断られた工事も、多工種の職人ネットワークで対応します。難しい場合は理由を正直にお伝えします。</p>
+          </div>
         </li>
         <li class="reveal">
           <span class="n">02</span>
-          <h3>写真1枚で、<br>見積りが始められます</h3>
-          <p>フォームでもLINEでも、気になる箇所の写真を送るだけ。現地調査・お見積りまで無料で、お断りいただいても構いません。</p>
+          <div>
+            <h3>写真1枚で、見積りが始められます</h3>
+            <p>フォームでもLINEでも、気になる箇所の写真を送るだけ。現地調査・お見積りまで無料で、お断りいただいても構いません。</p>
+          </div>
         </li>
         <li class="reveal">
           <span class="n">03</span>
-          <h3>できること・できないことを、<br>はっきり言います</h3>
-          <p>火災保険が使えるか、錆がどこまで抑えられるか。分からないことを「大丈夫です」とは言いません。</p>
+          <div>
+            <h3>できること・できないことを、はっきり言います</h3>
+            <p>火災保険が使えるか、錆がどこまで抑えられるか。分からないことを「大丈夫です」とは言いません。</p>
+          </div>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 
-  <section id="flow" aria-labelledby="flowTitle">
-    <div class="wrap">
-      <p class="sec-label">Flow</p>
-      <h2 class="sec-title" id="flowTitle">ご依頼の流れ</h2>
-      <p class="sec-lead">どの工事も、最初の一歩は写真を1枚送るだけです。</p>
-      <div class="flow-grid">
-        <div class="flow-step is-first reveal">
-          <span class="tag">まずはここから</span>
-          <h3>写真を送ってご相談</h3>
-          <p>フォーム・LINE・お電話で。気になる箇所の写真を送っていただくとスムーズです。</p>
-        </div>
-        <div class="flow-step reveal">
-          <span class="tag">ここまで無料</span>
-          <h3>現地調査・お見積り</h3>
-          <p>内訳の分かるお見積りをご提示します。金額を見てお断りいただいて構いません。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>ご契約・施工</h3>
-          <p>ご納得いただいてから着工します。日程は事前にご相談のうえ決めます。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>お引き渡し</h3>
-          <p>仕上がりを一緒にご確認いただいて完了です。施工後のご相談も歓迎です。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 施工事例：build.py の WORKS に追加すると、ここに表示されます -->
 
   <section class="contact" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
