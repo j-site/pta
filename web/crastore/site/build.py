@@ -77,12 +77,14 @@ PHOTOS = {
     "deodorize": "",
     "fire-insurance": "",
     "company": "",
+    # 各ページの工事タイル（building-1〜6、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
+    # 例: "building-1": "https://crastore.xyz/wp-content/uploads/2026/12/naisou.jpg",
 }
 
 # ▼お知らせ（新しいものを上に）。(日付, 区分, 本文, リンク先ページのキー or None)
 NEWS = [
-    ("2026.12", "お知らせ", "ホームページをリニューアルしました。事業ごとにページを分け、見やすくしました。", None),  # 要確認: 公開日に合わせて日付を変更
-    ("2026.11", "新サービス", "錆止め施工を始めました。1㎡あたり5,500円（税込6,050円）、錆止めだけのご依頼もお受けします。", "rust-proofing"),  # 要確認: 開始日
+    ("2026.12", "お知らせ", "ホームページをリニューアルしました。", None),  # 要確認: 公開日に合わせて日付を変更
+    ("2026.11", "新サービス", "錆止め施工を始めました（5,500円／㎡・税込6,050円）。", "rust-proofing"),  # 要確認: 開始日
 ]
 
 # ▼施工事例（写真がそろったら追加）。1件あると、トップページに「施工事例」欄が自動で表示されます。
@@ -108,15 +110,23 @@ def icon(name):
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
 
 
-def photo(key, alt=""):
-    """写真があれば写真、なければアイコンと英字の図版"""
+def photo(key, alt="", label=None):
+    """写真があれば写真、なければアイコンの図版"""
     src = PHOTOS.get(key) or ""
     if src:
         return f'<figure class="ph"><img src="{src}" alt="{alt}" loading="lazy"></figure>'
-    ic = ICONS.get(key, ICONS["building"])
-    label = EN.get(key, "CRASTORE")
+    base = key if key in ICONS else key.rsplit("-", 1)[0]
+    ic = ICONS.get(base, ICONS["building"])
+    label = EN.get(key, "") if label is None else label
+    lab = f"<span>{label}</span>" if label else ""
     return ('<figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            f'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{ic}</svg><span>{label}</span></figure>')
+            f'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{ic}</svg>{lab}</figure>')
+
+
+def tile(key, title, sub):
+    """工事名を大きく見せる写真タイル"""
+    return (f'<div class="tile reveal">{photo(key, title, "")}'
+            f'<h3>{title}</h3><p>{sub}</p></div>')
 
 
 def hero_slides():
@@ -194,7 +204,7 @@ def cta_band(title, lead):
           <span class="hours">{HOURS}</span>
         </a>
       </div>
-      {line_cta("LINEでも、写真を送って気軽にご相談いただけます。")}
+      {line_cta("LINEでも気軽にどうぞ。")}
       <p class="cta-note">
         <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
         <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>
@@ -229,32 +239,16 @@ def related(current):
   </section>'''
 
 
-def flow(lead="どの工事も、最初の一歩は写真を1枚送るだけです。", first="フォーム・LINE・お電話で。気になる箇所の写真を送っていただくとスムーズです。"):
+def flow():
     return f'''<section id="flow" aria-labelledby="flowTitle">
     <div class="wrap">
       <p class="sec-label">Flow</p>
       <h2 class="sec-title" id="flowTitle">ご依頼の流れ</h2>
-      <p class="sec-lead">{lead}</p>
-      <div class="flow-grid">
-        <div class="flow-step is-first reveal">
-          <span class="tag">まずはここから</span>
-          <h3>写真を送ってご相談</h3>
-          <p>{first}</p>
-        </div>
-        <div class="flow-step reveal">
-          <span class="tag">ここまで無料</span>
-          <h3>現地調査・お見積り</h3>
-          <p>内訳の分かるお見積りをご提示します。金額を見てお断りいただいて構いません。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>ご契約・施工</h3>
-          <p>ご納得いただいてから着工します。日程は事前にご相談のうえ決めます。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>お引き渡し</h3>
-          <p>仕上がりを一緒にご確認いただいて完了です。施工後のご相談も歓迎です。</p>
-        </div>
-      </div>
+      <ol class="steps3">
+        <li class="reveal"><span>01</span><b>写真を送る</b><small>フォーム・LINE・電話</small></li>
+        <li class="reveal"><span>02</span><b>現地調査・見積り</b><small>ここまで無料</small></li>
+        <li class="reveal"><span>03</span><b>施工・お引き渡し</b><small>ご納得いただいてから着工</small></li>
+      </ol>
     </div>
   </section>'''
 
@@ -395,6 +389,8 @@ def expand(body, page):
             return crumb(page)
         if name == "photo":
             return photo(args[0], args[1] if len(args) > 1 else "")
+        if name == "tile":
+            return tile(*args)
         if name == "heroslides":
             return hero_slides()
         if name == "news":

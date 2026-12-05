@@ -804,6 +804,54 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 }
 #crastore-lp .biz-tiles em { align-self: flex-start; margin-left: 0; margin-top: 2px; }
 @media (max-width: 1080px) { #crastore-lp .scroll-cue { display: none; } #crastore-lp .hero-main { padding-bottom: 64px; } }
+
+/* =====================================================================
+   2026年12月 簡潔版：写真タイル・3ステップ・役割分担
+   ===================================================================== */
+#crastore-lp .tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+#crastore-lp .tile .ph { aspect-ratio: 4 / 3; }
+#crastore-lp .tile .ph-empty svg { width: 30%; }
+#crastore-lp .tile h3 { margin-top: 14px; font-family: var(--font-head); font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: .04em; line-height: 1.45; color: var(--ink); }
+#crastore-lp .tile p { margin-top: 2px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+#crastore-lp .lead-big { margin-top: 4px; font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; color: var(--ink-soft); }
+
+#crastore-lp .steps3 { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
+#crastore-lp .steps3 li { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px; display: flex; flex-direction: column; gap: 2px; }
+#crastore-lp .steps3 li:first-child { border: 2px solid var(--accent); }
+#crastore-lp .steps3 span { font-family: var(--font-en); font-weight: 800; font-size: 26px; color: var(--accent-deep); line-height: 1.2; }
+#crastore-lp .steps3 b { font-size: 18px; }
+#crastore-lp .steps3 small { font-size: 14px; color: var(--muted); }
+#crastore-lp section.soft .steps3 li { background: var(--paper); }
+
+#crastore-lp .short-list { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#crastore-lp .short-list li { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 20px 22px; }
+#crastore-lp .short-list b { display: block; font-size: 17px; line-height: 1.55; }
+#crastore-lp .short-list small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+#crastore-lp .short-list.four { grid-template-columns: repeat(4, 1fr); }
+
+#crastore-lp .roles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+#crastore-lp .roles li { padding: 24px 22px; text-align: center; border-left: 1px solid var(--line); }
+#crastore-lp .roles li:first-child { border-left: none; background: #fff8ef; }
+#crastore-lp .roles .who { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); }
+#crastore-lp .roles b { display: block; margin-top: 4px; font-family: var(--font-head); font-size: 20px; }
+#crastore-lp .roles small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+#crastore-lp .no-list { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+#crastore-lp .no-list li { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); background: #eef0f2; border-radius: 999px; padding: 7px 16px; }
+#crastore-lp .no-list li::before { content: "×"; color: #a3392b; margin-right: 6px; font-weight: 900; }
+
+@media (max-width: 1000px) {
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  #crastore-lp .tiles { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  #crastore-lp .tile h3 { font-size: 16.5px; margin-top: 10px; }
+  #crastore-lp .tile p { font-size: 12.5px; }
+  #crastore-lp .steps3, #crastore-lp .roles { grid-template-columns: 1fr; }
+  #crastore-lp .roles li { border-left: none; border-top: 1px solid var(--line); padding: 18px; }
+  #crastore-lp .roles li:first-child { border-top: none; }
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
+}
+#crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
 </style>
 
 <div id="crastore-lp">
@@ -834,12 +882,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
     <div class="wrap hero-inner">
       <p class="hero-en" aria-hidden="true">DEODORIZE</p><nav class="crumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>室内の除菌・消臭</span></nav>
-      <p class="hero-tag">室内の除菌・消臭｜大阪</p>
-      <h1 id="heroTitle">染みついた臭いと、<br><span class="accent">見えない汚れに。</span></h1>
-      <p class="hero-lead">
-        壁紙や床、建具に染みこんだ臭いは、通常の清掃では取りきれません。
-        原因と建材の状態を確認したうえで、除菌・消臭の方法をご提案します。必要に応じて、内装の張り替えと組み合わせます。
-      </p>
+      <h1 id="heroTitle">室内の除菌・消臭</h1>
+      <p class="hero-lead">清掃では取れない臭いを、原因から。必要なら張り替えまで一度に。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料相談<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="btn-tel-hero" href="tel:05037003996"><span class="num">050-3700-3996</span><span class="sub">受付 9:00〜17:00</span></a>
@@ -847,32 +891,34 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
   </section>
 
-  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#targets">こんな臭い・こんな部屋に</a></li><li><a href="#approach">臭いの原因から考えます</a></li><li><a href="#faq">除菌・消臭のよくあるご質問</a></li></ol></div></nav>
+  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#targets">こんな臭い・こんな部屋に</a></li><li><a href="#approach">臭いは、建材に残っています</a></li><li><a href="#faq">よくあるご質問</a></li></ol></div></nav>
 
   <section id="targets" aria-labelledby="targetTitle">
     <div class="wrap">
       <p class="sec-label">Targets</p>
       <h2 class="sec-title" id="targetTitle">こんな臭い・こんな部屋に</h2>
-      <p class="sec-lead">住宅、賃貸物件、店舗、事務所など。オーナー様・管理会社様からのご依頼もお受けしています。</p>
-      <ul class="chips">
-        <li>タバコの臭い</li><li>ペットの臭い</li><li>カビの臭い</li><li>退去後の室内</li>
-        <li>長期間閉め切っていた部屋</li><li>ご事情のある現場</li>
-      </ul>
-      <!-- ▼要確認: 対応できる現場の範囲（特殊清掃の可否など）、作業方法、目安の料金があれば追記してください -->
+      <!-- ▼要確認: 対応できる現場の範囲（特殊清掃の可否など）、作業方法、目安の料金 -->
+      <div class="tiles">
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>タバコの臭い</h3><p>壁紙・天井に染みついた</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>ペットの臭い</h3><p>床・建具まわり</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>カビの臭い</h3><p>湿気のこもる部屋</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>退去後の部屋</h3><p>次の入居者のために</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>閉め切っていた部屋</h3><p>空き家・空き室</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></figure><h3>ご事情のある現場</h3><p>ご相談ください</p></div>
+      </div>
     </div>
   </section>
 
   <section class="soft" id="approach" aria-labelledby="approachTitle">
     <div class="wrap">
       <p class="sec-label">Approach</p>
-      <h2 class="sec-title" id="approachTitle">臭いの原因から考えます</h2>
-      <p class="sec-lead">臭いは、空気ではなく建材に残っていることがほとんどです。原因の場所によって、取るべき方法が変わります。</p>
-      <ol class="diff">
-        <li class="reveal"><strong>原因と範囲を確認する</strong><span>臭いの元がどこにあるか、壁紙・床・建具・下地のどこまで染みこんでいるかを確認します。</span></li>
-        <li class="reveal"><strong>方法をご提案する</strong><span>除菌・消臭の作業で対応できる範囲と、張り替えが必要な範囲を分けてご説明します。</span></li>
-        <li class="reveal"><strong>作業・必要なら内装工事も</strong><span>建設会社なので、壁紙や床の張り替え、下地の補修まで一度にお引き受けできます。</span></li>
-      </ol>
-      <p class="note">効果の感じ方は、臭いの原因や建材の状態によって異なります。作業前に、どこまで対応できるかをご説明します。</p>
+      <h2 class="sec-title" id="approachTitle">臭いは、建材に残っています</h2>
+      <ul class="short-list">
+        <li class="reveal"><b>原因と範囲を確認</b><small>どこまで染みこんでいるか</small></li>
+        <li class="reveal"><b>方法をご提案</b><small>除菌・消臭で足りるか、張り替えか</small></li>
+        <li class="reveal"><b>張り替えも一度に</b><small>建設会社なので内装工事まで対応</small></li>
+      </ul>
+      <p class="note">効果の感じ方は、臭いの原因や建材の状態によって異なります。作業前にご説明します。</p>
       <div class="sec-cta">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">除菌・消臭を相談する（無料）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <p class="line-cta"><span>ちょっと聞きたいだけなら、LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
@@ -883,19 +929,15 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <p class="sec-label">Q&amp;A</p>
-      <h2 class="sec-title" id="faqTitle">除菌・消臭のよくあるご質問</h2>
+      <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
       <div class="faq-list">
-        <details open>
-          <summary>1部屋だけでも頼めますか？</summary>
-          <div class="ans">はい、承ります。部屋の広さと臭いの状態を確認して、お見積りをお出しします。</div>
-        </details>
         <details>
-          <summary>臭いは完全になくなりますか？</summary>
-          <div class="ans">臭いの原因や建材への染みこみ具合によって異なるため、お約束はできません。作業で対応できる範囲と、壁紙や床の張り替えが必要な範囲を分けて、事前にご説明します。</div>
+          <summary>1部屋だけでも頼めますか？</summary>
+          <div class="ans">はい。広さと臭いの状態を見てお見積りします。</div>
         </details>
         <details>
           <summary>管理会社・オーナーとして依頼できますか？</summary>
-          <div class="ans">はい。退去後の原状回復とあわせてご依頼いただくことも多いです。鍵の受け渡しや立会いの要否もご相談ください。</div>
+          <div class="ans">はい。退去後の原状回復とあわせてご依頼いただけます。</div>
         </details>
       </div>
     </div>
@@ -918,7 +960,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <div class="wrap">
       <p class="sec-label">Contact</p>
       <h2 class="sec-title" id="contactTitle">臭いのお悩み、まずはご相談ください。</h2>
-      <p class="sec-lead">お部屋の状況を伺って、対応できる方法をお伝えします。</p>
+      <p class="sec-lead">お部屋の状況を伺って、方法をお伝えします。</p>
       <div class="contact-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="contact-tel" href="tel:05037003996">
@@ -926,7 +968,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
           <span class="hours">受付 9:00〜17:00</span>
         </a>
       </div>
-      <p class="line-cta"><span>LINEでも、写真を送って気軽にご相談いただけます。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
+      <p class="line-cta"><span>LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       <p class="cta-note">
         <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
         <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>

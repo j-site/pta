@@ -794,6 +794,54 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 }
 #crastore-lp .biz-tiles em { align-self: flex-start; margin-left: 0; margin-top: 2px; }
 @media (max-width: 1080px) { #crastore-lp .scroll-cue { display: none; } #crastore-lp .hero-main { padding-bottom: 64px; } }
+
+/* =====================================================================
+   2026年12月 簡潔版：写真タイル・3ステップ・役割分担
+   ===================================================================== */
+#crastore-lp .tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+#crastore-lp .tile .ph { aspect-ratio: 4 / 3; }
+#crastore-lp .tile .ph-empty svg { width: 30%; }
+#crastore-lp .tile h3 { margin-top: 14px; font-family: var(--font-head); font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: .04em; line-height: 1.45; color: var(--ink); }
+#crastore-lp .tile p { margin-top: 2px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+#crastore-lp .lead-big { margin-top: 4px; font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; color: var(--ink-soft); }
+
+#crastore-lp .steps3 { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
+#crastore-lp .steps3 li { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px; display: flex; flex-direction: column; gap: 2px; }
+#crastore-lp .steps3 li:first-child { border: 2px solid var(--accent); }
+#crastore-lp .steps3 span { font-family: var(--font-en); font-weight: 800; font-size: 26px; color: var(--accent-deep); line-height: 1.2; }
+#crastore-lp .steps3 b { font-size: 18px; }
+#crastore-lp .steps3 small { font-size: 14px; color: var(--muted); }
+#crastore-lp section.soft .steps3 li { background: var(--paper); }
+
+#crastore-lp .short-list { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#crastore-lp .short-list li { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 20px 22px; }
+#crastore-lp .short-list b { display: block; font-size: 17px; line-height: 1.55; }
+#crastore-lp .short-list small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+#crastore-lp .short-list.four { grid-template-columns: repeat(4, 1fr); }
+
+#crastore-lp .roles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+#crastore-lp .roles li { padding: 24px 22px; text-align: center; border-left: 1px solid var(--line); }
+#crastore-lp .roles li:first-child { border-left: none; background: #fff8ef; }
+#crastore-lp .roles .who { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); }
+#crastore-lp .roles b { display: block; margin-top: 4px; font-family: var(--font-head); font-size: 20px; }
+#crastore-lp .roles small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+#crastore-lp .no-list { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+#crastore-lp .no-list li { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); background: #eef0f2; border-radius: 999px; padding: 7px 16px; }
+#crastore-lp .no-list li::before { content: "×"; color: #a3392b; margin-right: 6px; font-weight: 900; }
+
+@media (max-width: 1000px) {
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  #crastore-lp .tiles { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  #crastore-lp .tile h3 { font-size: 16.5px; margin-top: 10px; }
+  #crastore-lp .tile p { font-size: 12.5px; }
+  #crastore-lp .steps3, #crastore-lp .roles { grid-template-columns: 1fr; }
+  #crastore-lp .roles li { border-left: none; border-top: 1px solid var(--line); padding: 18px; }
+  #crastore-lp .roles li:first-child { border-top: none; }
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
+}
+#crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
 </style>
 
 <div id="crastore-lp">
@@ -824,12 +872,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
     <div class="wrap hero-inner">
       <p class="hero-en" aria-hidden="true">INSURANCE</p><nav class="crumb" aria-label="パンくずリスト"><a href="https://crastore.xyz/">ホーム</a><span aria-hidden="true">›</span><span>火災保険を使った修繕</span></nav>
-      <p class="hero-tag">火災保険を使った修繕｜大阪</p>
-      <h1 id="heroTitle">保険金を決めるのは、保険会社。<br><span class="accent">私たちは、正しい証拠を揃えます。</span></h1>
-      <p class="hero-lead">
-        台風・大雨・雪・落雷・飛来物などで壊れた建物は、契約内容によって火災保険の対象になります。
-        当社は被害の調査と、第三者が見て判断できる写真・所見・修理見積書の作成、そして修繕を担当します。
-      </p>
+      <h1 id="heroTitle">火災保険を使った修繕</h1>
+      <p class="hero-lead">保険金を決めるのは保険会社。私たちは、正しい証拠を揃えます。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">被害の調査を相談する（無料）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="btn-tel-hero" href="tel:05037003996"><span class="num">050-3700-3996</span><span class="sub">受付 9:00〜17:00</span></a>
@@ -837,81 +881,71 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
   </section>
 
-  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#stance">「必ず保険が下ります」とは、申し上げません。</a></li><li><a href="#cases">対象になりうる被害・なりにくい被害</a></li><li><a href="#process">証拠書類のつくり方と、申請までの流れ</a></li><li><a href="#faq">火災保険の修繕のよくあるご質問</a></li></ol></div></nav>
+  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#damage">台風・大雨・雪などの被害に</a></li><li><a href="#stance">それぞれの役割</a></li><li><a href="#faq">よくあるご質問</a></li></ol></div></nav>
 
-  <section id="stance" aria-labelledby="stanceTitle">
+  <section id="damage" aria-labelledby="damageTitle">
     <div class="wrap">
-      <p class="sec-label">Our Stance</p>
-      <h2 class="sec-title" id="stanceTitle">「必ず保険が下ります」とは、<br>申し上げません。</h2>
-      <p class="sec-lead">保険金が支払われるか、いくら支払われるかを判断するのは保険会社です。だからこそ、被害の事実を正確に記録し、保険会社が判断しやすい書類にすることが大切だと考えています。</p>
-      <ul class="points">
-        <li class="reveal"><strong>判断するのは、保険会社</strong><span class="d">対象になりそうかどうかを、根拠とあわせて正直にご報告します。見込みが薄ければ、そうお伝えします。</span></li>
-        <li class="reveal"><strong>事実に基づく書類だけを作る</strong><span class="d">経年劣化を災害として記載しません。災害が原因と判断できる部分と、そうでない部分を分けて明記します。</span></li>
-        <li class="reveal"><strong>成功報酬はいただかない</strong><span class="d">いただくのは工事代金だけです。認定額で報酬が増える仕組みではないため、過大な請求をする理由がありません。</span></li>
+      <p class="sec-label">Damage</p>
+      <h2 class="sec-title" id="damageTitle">台風・大雨・雪などの被害に</h2>
+      <div class="tiles">
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>屋根瓦のズレ・破損</h3><p>強風・飛来物で</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>雨樋の破損</h3><p>雪・強風で</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>外壁のひび・剥がれ</h3><p>飛来物・強風で</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>雨漏り</h3><p>台風・大雨のあとに</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>カーポート・テラス</h3><p>屋根の割れ・変形</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></figure><h3>フェンス・門扉</h3><p>倒れ・変形</p></div>
+      </div>
+      <p class="note">経年劣化・施工不良による傷みは、原則として対象外です。対象かどうかは契約内容によります。</p>
+    </div>
+  </section>
+
+  <section class="soft" id="stance" aria-labelledby="stanceTitle">
+    <div class="wrap">
+      <p class="sec-label">Our Role</p>
+      <h2 class="sec-title" id="stanceTitle">それぞれの役割</h2>
+      <ul class="roles reveal">
+        <li><p class="who">当社</p><b>調査・証拠づくり</b><small>被害写真・所見・修理見積書</small></li>
+        <li><p class="who">お客様</p><b>保険会社へ申請</b><small>書き方はご説明します</small></li>
+        <li><p class="who">保険会社</p><b>支払いを判断</b><small>当社は認定を約束しません</small></li>
       </ul>
-    </div>
-  </section>
+      <ul class="no-list">
+        <li>保険金請求の代行</li><li>保険会社との交渉の代理</li><li>成功報酬・違約金</li><li>事実と異なる申請</li>
+      </ul>
+      <p class="note">上記は、いずれも当社では行いません。いただくのは工事代金だけです。</p>
 
-  <section class="soft" id="cases" aria-labelledby="casesTitle">
-    <div class="wrap">
-      <p class="sec-label">Examples</p>
-      <h2 class="sec-title" id="casesTitle">対象になりうる被害・なりにくい被害</h2>
-      <div class="two-col">
-        <div class="card reveal">
-          <h3>対象になりうる例（自然災害が原因のもの）</h3>
-          <ul class="chips">
-            <li>屋根瓦のズレ・破損</li><li>雨樋の破損・変形</li><li>外壁のひび・剥がれ</li><li>雨漏り</li>
-            <li>窓ガラス・網戸</li><li>カーポート・テラス屋根</li><li>フェンス・門扉</li><li>アンテナの倒れ</li>
-          </ul>
+      <details class="more">
+        <summary>証拠書類のつくり方と、申請までの流れ</summary>
+        <div class="more-body">
+          <div class="more-grid">
+            <div>
+              <h4>証拠書類のつくり方</h4>
+              <ol class="num-list">
+                <li>現地調査で被害箇所を特定する</li>
+                <li>全景・中景・近景の3段階で撮影する<span>スケールを当て、撮影日を残します。</span></li>
+                <li>災害との関連を所見として書く<span>断定できない箇所は、断定できないと書きます。</span></li>
+                <li>範囲・数量・単価を明示した修理見積書を作る</li>
+              </ol>
+            </div>
+            <div>
+              <h4>申請までの流れ</h4>
+              <ol class="num-list">
+                <li>ご相談・現地調査（無料）</li>
+                <li>対象になりそうか、根拠とあわせてご報告</li>
+                <li>書類一式をお渡し</li>
+                <li>お客様のお名前で保険会社へ申請</li>
+                <li>鑑定人の現地調査に立会い</li>
+                <li>認定内容に沿って施工<span>認定されなければ、工事を無理にお勧めしません。</span></li>
+              </ol>
+            </div>
+          </div>
         </div>
-        <div class="card reveal">
-          <h3>対象になりにくい例</h3>
-          <ul class="chips is-off">
-            <li>経年劣化による傷み</li><li>施工不良が原因のもの</li><li>故意・過失による破損</li><li>免責金額に満たない被害</li><li>災害との関連が確認できないもの</li>
-          </ul>
+      </details>
+      <details class="more">
+        <summary>保険会社・鑑定人のみなさまへ</summary>
+        <div class="more-body">
+          <p class="note">当社は、被害の事実を正確に記録し、復旧に必要な工事を過不足なく積算することを方針としています。現地調査には立会い、追加資料や撮り直しのご要請にも対応します。事実と異なる内容での請求には一切関与しません。認定内容へのご不満には、保険会社の相談窓口やそんぽADRセンター（日本損害保険協会）などの公的窓口をご案内しています。</p>
         </div>
-      </div>
-      <p class="note">数年前の台風による被害でも申請できる場合があります（一般に、保険金の請求権の時効は3年です。契約内容により異なります）。</p>
-    </div>
-  </section>
-
-  <section id="process" aria-labelledby="processTitle">
-    <div class="wrap">
-      <p class="sec-label">Process</p>
-      <h2 class="sec-title" id="processTitle">証拠書類のつくり方と、申請までの流れ</h2>
-      <div class="two-col">
-        <div class="card reveal">
-          <h3>証拠書類のつくり方</h3>
-          <ol class="num-list">
-            <li>現地調査で被害箇所を特定する<span>屋根・外壁・雨樋・付帯設備まで確認し、どこがどう壊れているかを記録します。</span></li>
-            <li>全景・中景・近景の3段階で撮影する<span>スケールを当てて寸法が読めるように撮影し、撮影日を残します。</span></li>
-            <li>災害との関連を所見として書く<span>破損の形状・方向・範囲から原因を根拠とともに記載。断定できない箇所は、断定できないと書きます。</span></li>
-            <li>復旧に必要な工事を積算する<span>範囲・数量・単価を明示した修理見積書。施工する会社の見積書なので、金額に裏付けがあります。</span></li>
-          </ol>
-        </div>
-        <div class="card reveal">
-          <h3>申請までの流れ</h3>
-          <ol class="num-list">
-            <li>ご相談・現地調査（無料）</li>
-            <li>調査結果のご報告<span>対象になりそうか、根拠とあわせてお伝えします。</span></li>
-            <li>書類一式をお渡し<span>被害写真・所見・修理見積書。</span></li>
-            <li>お客様のお名前で保険会社へ申請<span>保険金の請求はご契約者の権利のため、申請者はお客様です。書き方はご説明します。</span></li>
-            <li>鑑定人の現地調査に立会い</li>
-            <li>認定内容に沿って施工<span>認定されなかった場合、工事を無理にお勧めしません。</span></li>
-          </ol>
-        </div>
-      </div>
-
-      <div class="adjuster reveal">
-        <h4>保険会社・鑑定人のみなさまへ</h4>
-        <p>当社は、被害の事実を正確に記録し、復旧に必要な工事を過不足なく積算することを方針としています。現地調査には立会い、施工者の立場から技術的な根拠をご説明します。追加資料や撮り直しのご要請にも対応し、事実と異なる内容での請求には一切関与しません。</p>
-      </div>
-      <div class="notice">
-        <h4>当社が行わないこと</h4>
-        <p>保険金請求の代行は行いません。申請はご契約者であるお客様のお名前で行っていただき、当社は調査・書類作成・現地調査への立会いを担います。</p>
-        <p>保険会社との交渉の代理は行いません。認定内容にご不満がある場合は、保険会社の相談窓口や、そんぽADRセンター（一般社団法人 日本損害保険協会）などの公的な窓口をご案内します。</p>
-        <p>成功報酬として保険金の一部をいただくこと、解約時に違約金を請求すること、事実と異なる内容での請求に関与することは、いずれもいたしません。</p>
-      </div>
+      </details>
       <div class="sec-cta">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">被害の調査を相談する（無料）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <p class="line-cta"><span>ちょっと聞きたいだけなら、LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
@@ -919,26 +953,22 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
   </section>
 
-  <section class="soft" id="faq" aria-labelledby="faqTitle">
+  <section id="faq" aria-labelledby="faqTitle">
     <div class="wrap">
       <p class="sec-label">Q&amp;A</p>
-      <h2 class="sec-title" id="faqTitle">火災保険の修繕のよくあるご質問</h2>
+      <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
       <div class="faq-list">
-        <details open>
-          <summary>火災保険は、本当に使えるのでしょうか？</summary>
-          <div class="ans">自然災害による破損であれば、契約内容によって対象になる可能性があります。ただし支払いを判断するのは保険会社で、当社がお約束することはできません。調査のうえ、対象になりそうかどうかを根拠とあわせて正直にお伝えします。経年劣化は原則として対象外です。</div>
-        </details>
         <details>
-          <summary>保険の申請は自分でやるのですか？</summary>
-          <div class="ans">保険金の請求はご契約者ご本人の権利のため、申請はお客様のお名前で行っていただきます。当社は現地調査・被害写真・所見・修理見積書の作成と、鑑定人の現地調査への立会いを担当します。書き方はご説明しますので、ご負担は書類を保険会社へ送っていただく程度です。保険会社との交渉の代理はいたしません。</div>
+          <summary>保険は必ず下りますか？</summary>
+          <div class="ans">お約束はできません。判断するのは保険会社です。対象になりそうかどうかを、根拠とあわせて正直にお伝えします。</div>
         </details>
         <details>
           <summary>調査にお金はかかりますか？</summary>
-          <div class="ans">ご相談・現地調査・お見積りまでは無料です。保険の対象にならなかった場合に、工事を無理にお勧めすることもありません。</div>
+          <div class="ans">現地調査・お見積りまで無料です。</div>
         </details>
         <details>
           <summary>何年前の被害まで申請できますか？</summary>
-          <div class="ans">一般に、保険金の請求権の時効は3年です。ただし契約内容や保険会社によって扱いが異なるため、ご加入の保険会社にご確認ください。古い被害ほど災害との関連を示すのが難しくなるため、気づいたら早めのご相談をおすすめします。</div>
+          <div class="ans">一般に請求権の時効は3年です。契約によって異なるため、保険会社にもご確認ください。</div>
         </details>
       </div>
     </div>
@@ -960,8 +990,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="contact" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <p class="sec-label">Contact</p>
-      <h2 class="sec-title" id="contactTitle">まずは、被害の状況を見せてください。</h2>
-      <p class="sec-lead">写真を見て、調査が必要かどうかからお伝えします。</p>
+      <h2 class="sec-title" id="contactTitle">まずは、被害の写真を見せてください。</h2>
+      <p class="sec-lead">調査が必要かどうかから、お伝えします。</p>
       <div class="contact-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="contact-tel" href="tel:05037003996">
@@ -969,7 +999,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
           <span class="hours">受付 9:00〜17:00</span>
         </a>
       </div>
-      <p class="line-cta"><span>LINEでも、写真を送って気軽にご相談いただけます。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
+      <p class="line-cta"><span>LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       <p class="cta-note">
         <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
         <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>

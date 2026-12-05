@@ -794,6 +794,54 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 }
 #crastore-lp .biz-tiles em { align-self: flex-start; margin-left: 0; margin-top: 2px; }
 @media (max-width: 1080px) { #crastore-lp .scroll-cue { display: none; } #crastore-lp .hero-main { padding-bottom: 64px; } }
+
+/* =====================================================================
+   2026年12月 簡潔版：写真タイル・3ステップ・役割分担
+   ===================================================================== */
+#crastore-lp .tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+#crastore-lp .tile .ph { aspect-ratio: 4 / 3; }
+#crastore-lp .tile .ph-empty svg { width: 30%; }
+#crastore-lp .tile h3 { margin-top: 14px; font-family: var(--font-head); font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: .04em; line-height: 1.45; color: var(--ink); }
+#crastore-lp .tile p { margin-top: 2px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+#crastore-lp .lead-big { margin-top: 4px; font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; color: var(--ink-soft); }
+
+#crastore-lp .steps3 { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
+#crastore-lp .steps3 li { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px; display: flex; flex-direction: column; gap: 2px; }
+#crastore-lp .steps3 li:first-child { border: 2px solid var(--accent); }
+#crastore-lp .steps3 span { font-family: var(--font-en); font-weight: 800; font-size: 26px; color: var(--accent-deep); line-height: 1.2; }
+#crastore-lp .steps3 b { font-size: 18px; }
+#crastore-lp .steps3 small { font-size: 14px; color: var(--muted); }
+#crastore-lp section.soft .steps3 li { background: var(--paper); }
+
+#crastore-lp .short-list { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#crastore-lp .short-list li { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 20px 22px; }
+#crastore-lp .short-list b { display: block; font-size: 17px; line-height: 1.55; }
+#crastore-lp .short-list small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+#crastore-lp .short-list.four { grid-template-columns: repeat(4, 1fr); }
+
+#crastore-lp .roles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+#crastore-lp .roles li { padding: 24px 22px; text-align: center; border-left: 1px solid var(--line); }
+#crastore-lp .roles li:first-child { border-left: none; background: #fff8ef; }
+#crastore-lp .roles .who { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); }
+#crastore-lp .roles b { display: block; margin-top: 4px; font-family: var(--font-head); font-size: 20px; }
+#crastore-lp .roles small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+#crastore-lp .no-list { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+#crastore-lp .no-list li { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); background: #eef0f2; border-radius: 999px; padding: 7px 16px; }
+#crastore-lp .no-list li::before { content: "×"; color: #a3392b; margin-right: 6px; font-weight: 900; }
+
+@media (max-width: 1000px) {
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  #crastore-lp .tiles { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  #crastore-lp .tile h3 { font-size: 16.5px; margin-top: 10px; }
+  #crastore-lp .tile p { font-size: 12.5px; }
+  #crastore-lp .steps3, #crastore-lp .roles { grid-template-columns: 1fr; }
+  #crastore-lp .roles li { border-left: none; border-top: 1px solid var(--line); padding: 18px; }
+  #crastore-lp .roles li:first-child { border-top: none; }
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
+}
+#crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
 </style>
 
 <div id="crastore-lp">
@@ -826,7 +874,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <p class="hero-en" aria-hidden="true">CONTACT</p><nav class="crumb" aria-label="パンくずリスト"><a href="https://crastore.xyz/">ホーム</a><span aria-hidden="true">›</span><span>お問い合わせ</span></nav>
       <p class="hero-tag">Contact</p>
       <h1 id="heroTitle">お問い合わせ・<br><span class="accent">無料見積り</span></h1>
-      <p class="hero-lead">「これって直る？」「いくらくらい？」のひと言からで大丈夫です。相談・現地調査・お見積りまで無料。お見積り後のお断りもお気軽にどうぞ。</p>
+      <p class="hero-lead">「これって直る？」のひと言から。お見積りまで無料です。</p>
     </div>
   </section>
 
@@ -840,19 +888,19 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
         <div class="way is-main reveal">
           <p class="k">いちばんおすすめ</p>
           <h3>フォームで写真を送る</h3>
-          <p>24時間受付。写真を添えていただくと、対応できるか・おおよその費用感を早くお伝えできます。</p>
+          <p>24時間受付。写真があると早くお答えできます。</p>
           <div class="act"><a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">見積りフォームへ<span class="sr-only">（別ウィンドウで開きます）</span></a></div>
         </div>
         <div class="way reveal">
           <p class="k">気軽に聞きたいとき</p>
           <h3>LINEで相談する</h3>
-          <p>友だち追加して、写真やひと言を送ってください。「まだ頼むか決めていない」段階でも構いません。</p>
+          <p>頼むか決めていない段階でもどうぞ。</p>
           <div class="act"><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="40" border="0"></a></div>
         </div>
         <div class="way reveal">
           <p class="k">急ぎのとき</p>
           <h3>電話で話す</h3>
-          <p>担当者が直接お話を伺います。急ぎの雨漏りなども、まずはお電話ください。</p>
+          <p>急ぎの雨漏りなどは、お電話で。</p>
           <div class="act"><a class="tel-big" href="tel:05037003996">050-3700-3996</a><small>受付 9:00〜17:00</small></div>
         </div>
       </div>
@@ -863,14 +911,14 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <div class="wrap">
       <p class="sec-label">Tips</p>
       <h2 class="sec-title" id="prepTitle">これがあると、話が早く進みます</h2>
-      <p class="sec-lead">分かる範囲で構いません。なくてもご相談いただけます。</p>
+      <p class="sec-lead">分かる範囲で構いません。</p>
       <ul class="check-list">
-        <li>気になる箇所の写真<span>全体が分かる写真と、近くで撮った写真の2枚があると理想的です。</span></li>
-        <li>場所（市区町村まで）<span>現地調査の日程を組むのに使います。</span></li>
-        <li>いつ頃までに直したいか<span>急ぎかどうかだけでも教えてください。</span></li>
-        <li>船の場合は、船の種類・大きさ・係留場所<span>おおよそで構いません。</span></li>
-        <li>錆止めの場合は、おおよその面積<span>「階段1つ」「フェンス10mくらい」などでも大丈夫です。</span></li>
-        <li>他社で断られた場合は、その理由<span>当社で対応できるかを判断する手がかりになります。</span></li>
+        <li>気になる箇所の写真</li>
+        <li>場所（市区町村まで）</li>
+        <li>いつ頃までに直したいか</li>
+        <li>船の場合は、船の種類・大きさ・係留場所</li>
+        <li>錆止めの場合は、おおよその面積</li>
+        <li>他社で断られた場合は、その理由</li>
       </ul>
     </div>
   </section>
@@ -879,27 +927,11 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <div class="wrap">
       <p class="sec-label">Flow</p>
       <h2 class="sec-title" id="flowTitle">ご依頼の流れ</h2>
-      <p class="sec-lead">どの工事も、最初の一歩は写真を1枚送るだけです。</p>
-      <div class="flow-grid">
-        <div class="flow-step is-first reveal">
-          <span class="tag">まずはここから</span>
-          <h3>写真を送ってご相談</h3>
-          <p>フォーム・LINE・お電話で。気になる箇所の写真を送っていただくとスムーズです。</p>
-        </div>
-        <div class="flow-step reveal">
-          <span class="tag">ここまで無料</span>
-          <h3>現地調査・お見積り</h3>
-          <p>内訳の分かるお見積りをご提示します。金額を見てお断りいただいて構いません。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>ご契約・施工</h3>
-          <p>ご納得いただいてから着工します。日程は事前にご相談のうえ決めます。</p>
-        </div>
-        <div class="flow-step reveal">
-          <h3>お引き渡し</h3>
-          <p>仕上がりを一緒にご確認いただいて完了です。施工後のご相談も歓迎です。</p>
-        </div>
-      </div>
+      <ol class="steps3">
+        <li class="reveal"><span>01</span><b>写真を送る</b><small>フォーム・LINE・電話</small></li>
+        <li class="reveal"><span>02</span><b>現地調査・見積り</b><small>ここまで無料</small></li>
+        <li class="reveal"><span>03</span><b>施工・お引き渡し</b><small>ご納得いただいてから着工</small></li>
+      </ol>
     </div>
   </section>
 
@@ -908,13 +940,13 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <p class="sec-label">Q&amp;A</p>
       <h2 class="sec-title" id="faqTitle">お問い合わせ前のよくあるご質問</h2>
       <div class="faq-list">
-        <details open>
+        <details>
           <summary>見積りだけでも大丈夫ですか？</summary>
-          <div class="ans">大丈夫です。ご相談・現地調査・お見積りまで無料です。金額を見てお断りいただいて構いませんし、しつこい営業もいたしません。</div>
+          <div class="ans">大丈夫です。お見積りまで無料で、お断りいただいても構いません。</div>
         </details>
         <details>
           <summary>どの事業に当てはまるか分からないのですが。</summary>
-          <div class="ans">分からないままで構いません。困っていることと写真を送っていただければ、当社で対応できるかどうかをお伝えします。</div>
+          <div class="ans">分からないままで大丈夫です。写真を送っていただければ判断します。</div>
         </details>
         <details>
           <summary>対応エリアはどこまでですか？</summary>

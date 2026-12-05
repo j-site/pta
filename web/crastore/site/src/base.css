@@ -776,3 +776,51 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 }
 #crastore-lp .biz-tiles em { align-self: flex-start; margin-left: 0; margin-top: 2px; }
 @media (max-width: 1080px) { #crastore-lp .scroll-cue { display: none; } #crastore-lp .hero-main { padding-bottom: 64px; } }
+
+/* =====================================================================
+   2026年12月 簡潔版：写真タイル・3ステップ・役割分担
+   ===================================================================== */
+#crastore-lp .tiles { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+#crastore-lp .tile .ph { aspect-ratio: 4 / 3; }
+#crastore-lp .tile .ph-empty svg { width: 30%; }
+#crastore-lp .tile h3 { margin-top: 14px; font-family: var(--font-head); font-size: clamp(18px, 2vw, 22px); font-weight: 800; letter-spacing: .04em; line-height: 1.45; color: var(--ink); }
+#crastore-lp .tile p { margin-top: 2px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+#crastore-lp .lead-big { margin-top: 4px; font-size: clamp(16px, 1.8vw, 19px); font-weight: 700; color: var(--ink-soft); }
+
+#crastore-lp .steps3 { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
+#crastore-lp .steps3 li { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px; display: flex; flex-direction: column; gap: 2px; }
+#crastore-lp .steps3 li:first-child { border: 2px solid var(--accent); }
+#crastore-lp .steps3 span { font-family: var(--font-en); font-weight: 800; font-size: 26px; color: var(--accent-deep); line-height: 1.2; }
+#crastore-lp .steps3 b { font-size: 18px; }
+#crastore-lp .steps3 small { font-size: 14px; color: var(--muted); }
+#crastore-lp section.soft .steps3 li { background: var(--paper); }
+
+#crastore-lp .short-list { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+#crastore-lp .short-list li { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 20px 22px; }
+#crastore-lp .short-list b { display: block; font-size: 17px; line-height: 1.55; }
+#crastore-lp .short-list small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+#crastore-lp .short-list.four { grid-template-columns: repeat(4, 1fr); }
+
+#crastore-lp .roles { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); }
+#crastore-lp .roles li { padding: 24px 22px; text-align: center; border-left: 1px solid var(--line); }
+#crastore-lp .roles li:first-child { border-left: none; background: #fff8ef; }
+#crastore-lp .roles .who { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--accent-deep); }
+#crastore-lp .roles b { display: block; margin-top: 4px; font-family: var(--font-head); font-size: 20px; }
+#crastore-lp .roles small { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
+#crastore-lp .no-list { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+#crastore-lp .no-list li { font-size: 14.5px; font-weight: 700; color: var(--ink-soft); background: #eef0f2; border-radius: 999px; padding: 7px 16px; }
+#crastore-lp .no-list li::before { content: "×"; color: #a3392b; margin-right: 6px; font-weight: 900; }
+
+@media (max-width: 1000px) {
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  #crastore-lp .tiles { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  #crastore-lp .tile h3 { font-size: 16.5px; margin-top: 10px; }
+  #crastore-lp .tile p { font-size: 12.5px; }
+  #crastore-lp .steps3, #crastore-lp .roles { grid-template-columns: 1fr; }
+  #crastore-lp .roles li { border-left: none; border-top: 1px solid var(--line); padding: 18px; }
+  #crastore-lp .roles li:first-child { border-top: none; }
+  #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
+}
+#crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
