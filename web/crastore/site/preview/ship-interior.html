@@ -905,6 +905,22 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .cat-tag { justify-self: start; }
 #crastore-lp .others a { position: relative; }
 #crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
+#crastore-lp .trades { margin-top: 20px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+#crastore-lp .trades li { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 8px; text-align: center; }
+#crastore-lp .trades b { font-size: 15.5px; }
+#crastore-lp .trades-h { margin-top: 48px; }
+#crastore-lp .tip { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+#crastore-lp .tip b { color: var(--accent-deep); }
+#crastore-lp .more-btn { margin-top: 28px; }
+#crastore-lp .others.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  #crastore-lp .trades { grid-template-columns: repeat(3, 1fr); }
+  #crastore-lp .others.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #crastore-lp .trades li { padding: 14px 6px; }
+  #crastore-lp .trades b { font-size: 14px; }
+}
 </style>
 
 <div id="crastore-lp">
@@ -914,9 +930,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="equipment.html">給湯器・設備</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
+      <a href="index.html#others">そのほかの工事</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -1016,12 +1031,10 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 
   <section class="related-sec" aria-labelledby="relTitle">
     <div class="wrap">
-      <p class="sec-label">Other Services</p>
-      <h2 class="sec-title" id="relTitle">建物のことは、まとめてどうぞ</h2>
+      <p class="sec-label">And More</p>
+      <h2 class="sec-title" id="relTitle">そのほかの工事</h2>
       <div class="related">
-        <a href="equipment.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M12 7c1.6 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .5-2 2-3.7z"/><path d="M9 21v-3M15 21v-3"/></svg></span><span>給湯器・設備の交換<small>給湯器・トイレ・キッチン・浴室</small></span></a>
-        <a href="carpentry.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5l3 3v3h-3l-2-2"/><path d="M15 7L5 17a2.1 2.1 0 0 0 3 3l10-10"/></svg></span><span>大工工事<small>間取り変更・造作・建具・床</small></span></a>
-        <a href="building.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span>リフォーム・修繕<small>内装・外壁・屋根・原状回復</small></span></a>
+        <a href="building.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span>リフォーム工事<small>設備の交換から内装・外装まで</small></span></a>
         <a href="fire-insurance.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></span><span>火災保険を使った修繕<small>台風・雨漏りの被害の修繕</small></span></a>
         <a href="rust-proofing.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>錆止め<small>5,500円／㎡（税込6,050円）</small></span></a>
         <a href="deodorize.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span>室内の除菌・消臭<small>タバコ・ペット・カビの臭い</small></span></a>
@@ -1065,9 +1078,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="equipment.html">給湯器・設備の交換</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>

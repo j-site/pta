@@ -3,9 +3,9 @@
   <section class="hero hero-main" id="top" aria-labelledby="heroTitle">
     {{heroslides}}
     <div class="wrap hero-inner">
-      <p class="hero-tag">大阪の設備工事・大工工事</p>
+      <p class="hero-tag">大阪のリフォーム工事</p>
       <h1 id="heroTitle">建物のことなら、<br><span class="accent">まずCrastore。</span></h1>
-      <p class="hero-lead">給湯器の交換から、大工工事まで。</p>
+      <p class="hero-lead">給湯器の交換から、全面改装まで。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="{{form}}" target="_blank" rel="noopener">写真を送って無料見積り{{newwin}}</a>
         <a class="btn-tel-hero" href="{{tellink}}">
@@ -26,50 +26,43 @@
     </ul>
   </div>
 
-  <!-- 主力の2事業 -->
+  <!-- リフォーム工事 -->
   <section id="service" aria-labelledby="svcTitle">
     <div class="wrap">
-      <p class="sec-label">Service</p>
-      <h2 class="sec-title" id="svcTitle">得意な工事</h2>
-      <div class="main-svc">
-        <a class="msvc reveal" href="{{url:equipment}}">
-          {{photo:equipment||給湯器・設備の交換}}
-          <div class="msvc-body">
-            <p class="eyebrow">01</p>
-            <h3>給湯器・設備の交換</h3>
-            <p class="kw">給湯器／トイレ／キッチン／浴室／洗面台</p>
-            <span class="go">詳しく見る</span>
-          </div>
-        </a>
-        <a class="msvc reveal" href="{{url:carpentry}}">
-          {{photo:carpentry||大工工事}}
-          <div class="msvc-body">
-            <p class="eyebrow">02</p>
-            <h3>大工工事</h3>
-            <p class="kw">間取り変更／造作棚・収納／建具／床</p>
-            <span class="go">詳しく見る</span>
-          </div>
-        </a>
+      <p class="sec-label">Reform</p>
+      <h2 class="sec-title" id="svcTitle">リフォーム工事</h2>
+      <p class="lead-big">ご依頼の多い設備の交換</p>
+      <div class="tiles">
+        {{tile:building-1||給湯器||お湯が出ない・温度が不安定||equipment}}
+        {{tile:building-2||トイレ||便器・温水洗浄便座||toilet}}
+        {{tile:building-3||キッチン||システムキッチン・コンロ||kitchen}}
+        {{tile:building-4||浴室||ユニットバス・水栓||bath}}
+        {{tile:building-5||洗面台||収納付きにも||basin}}
+        {{tile:building-6||水栓・蛇口||1か所から||wrench}}
       </div>
+      <p class="lead-big trades-h">大工から仕上げまで、すべての工事を一社で</p>
+      <ul class="trades">
+        <li>{{icon:carpentry}}<b>大工工事</b></li>
+        <li>{{icon:electric}}<b>電気工事</b></li>
+        <li>{{icon:equipment}}<b>設備工事</b></li>
+        <li>{{icon:wallpaper}}<b>クロス工事</b></li>
+        <li>{{icon:roller}}<b>塗装工事</b></li>
+        <li>{{icon:trowel}}<b>左官工事</b></li>
+      </ul>
+      <p class="more-btn"><a class="read-more" href="{{url:building}}">リフォーム工事を詳しく見る</a></p>
     </div>
   </section>
 
-  <!-- その他 -->
+  <!-- そのほか -->
   <section class="soft" id="others" aria-labelledby="othTitle">
     <div class="wrap">
       <p class="sec-label">And More</p>
-      <h2 class="sec-title" id="othTitle">そのほか、建物のことは何でも</h2>
-      <ul class="others">
-        <li><a href="{{url:building}}">{{icon:wallpaper}}クロス・床</a></li>
-        <li><a href="{{url:building}}">{{icon:roller}}外壁・塗装</a></li>
-        <li><a href="{{url:building}}">{{icon:roof}}屋根・雨漏り</a></li>
-        <li><a href="{{url:building}}">{{icon:key}}原状回復</a></li>
-        <li><a href="{{url:building}}">{{icon:store}}店舗の内装</a></li>
-        <li><a href="{{url:fire-insurance}}">{{icon:fire-insurance}}火災保険の修繕</a></li>
+      <h2 class="sec-title" id="othTitle">そのほかの工事</h2>
+      <ul class="others four">
+        <li><a href="{{url:fire-insurance}}">{{icon:fire-insurance}}火災保険</a></li>
         <li><a href="{{url:rust-proofing}}">{{icon:rust-proofing}}錆止め<em>NEW</em></a></li>
         <li><a href="{{url:deodorize}}">{{icon:deodorize}}除菌・消臭</a></li>
         <li><a href="{{url:ship-interior}}">{{icon:ship-interior}}船の内装</a></li>
-        <li><a href="{{url:building}}">{{icon:wrench}}部分補修</a></li>
       </ul>
     </div>
   </section>

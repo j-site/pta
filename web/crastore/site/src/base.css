@@ -877,3 +877,19 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .cat-tag { justify-self: start; }
 #crastore-lp .others a { position: relative; }
 #crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
+#crastore-lp .trades { margin-top: 20px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+#crastore-lp .trades li { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 8px; text-align: center; }
+#crastore-lp .trades b { font-size: 15.5px; }
+#crastore-lp .trades-h { margin-top: 48px; }
+#crastore-lp .tip { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+#crastore-lp .tip b { color: var(--accent-deep); }
+#crastore-lp .more-btn { margin-top: 28px; }
+#crastore-lp .others.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  #crastore-lp .trades { grid-template-columns: repeat(3, 1fr); }
+  #crastore-lp .others.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #crastore-lp .trades li { padding: 14px 6px; }
+  #crastore-lp .trades b { font-size: 14px; }
+}

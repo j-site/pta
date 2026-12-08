@@ -30,20 +30,12 @@ NEW_WIN = '<span class="sr-only">（別ウィンドウで開きます）</span>'
 # ページの定義。slug は WordPress の固定ページの「URLスラッグ」と一致させる
 PAGES = [
     dict(key="home", slug="", nav=None, name="ホーム",
-         title="大阪の給湯器交換・設備工事・大工工事｜株式会社Crastore",
-         desc="大阪の給湯器交換・トイレやキッチンなど設備の取り替え、大工工事なら株式会社Crastore（クラストア）。リフォーム・修繕など建物のことは何でもご相談ください。写真1枚から無料でお見積りします。"),
-    dict(key="equipment", slug="equipment", nav="給湯器・設備", name="給湯器・設備の交換",
-         title="給湯器交換・トイレ・キッチン・浴室など設備の取り替え｜大阪の株式会社Crastore",
-         desc="大阪の給湯器交換、トイレ・キッチン・浴室・洗面台・水栓など設備の取り替えなら株式会社Crastore。給湯器の型番シールの写真を送るだけでお見積りします。見積り無料。",
-         service="給湯器・住宅設備の交換"),
-    dict(key="carpentry", slug="carpentry", nav="大工工事", name="大工工事",
-         title="大工工事（間取り変更・造作棚・建具・床）｜大阪の株式会社Crastore",
-         desc="大阪の大工工事なら株式会社Crastore。間取りの変更、造作棚・収納、ドアや建具の交換・調整、床の張り替えと下地補修、店舗の造作まで。棚ひとつからご相談ください。見積り無料。",
-         service="大工工事"),
-    dict(key="building", slug="building", nav="リフォーム・修繕", name="リフォーム・修繕",
-         title="リフォーム・修繕（内装・外壁・屋根・原状回復）｜大阪の株式会社Crastore",
-         desc="大阪のリフォーム・修繕なら株式会社Crastore。クロス・床、外壁・塗装、屋根・雨漏り、原状回復、部分補修、店舗の内装まで、建物のことは何でもご相談ください。見積り無料。",
-         service="リフォーム・修繕"),
+         title="大阪のリフォーム工事・給湯器や設備の交換｜株式会社Crastore",
+         desc="大阪のリフォーム工事なら株式会社Crastore（クラストア）。給湯器・トイレ・キッチン・浴室など設備の交換から、大工・電気・クロス・塗装・左官まで、建物の工事をまとめてお引き受けします。写真1枚から無料でお見積り。"),
+    dict(key="building", slug="building", nav="リフォーム工事", name="リフォーム工事",
+         title="大阪のリフォーム工事｜給湯器・トイレ・キッチンの交換から大工・内装まで｜株式会社Crastore",
+         desc="大阪のリフォーム工事なら株式会社Crastore。給湯器・トイレ・キッチン・浴室など設備の交換から、大工・電気・クロス・塗装・左官まで、すべての工事をまとめてお引き受けします。写真1枚から無料でお見積り。",
+         service="リフォーム工事"),
     dict(key="fire-insurance", slug="fire-insurance", nav=None, name="火災保険を使った修繕",
          title="火災保険を使った修繕（台風・雨漏り）｜大阪の株式会社Crastore",
          desc="台風・大雨・雪などで壊れた屋根・外壁・雨樋の修繕。保険金を決めるのは保険会社です。株式会社Crastoreは被害調査と、事実に基づく写真・所見・修理見積書の作成、施工を行います。成功報酬はいただきません。",
@@ -62,7 +54,7 @@ PAGES = [
          service="船の内装工事・船室のリフォーム"),
     dict(key="company", slug="company", nav="会社概要", name="会社概要",
          title="会社概要｜株式会社Crastore（大阪市中央区）",
-         desc="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。"),
+         desc="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。リフォーム工事を中心に、建物のことを幅広くお引き受けしています。"),
     dict(key="contact", slug="contact", nav="お問い合わせ", name="お問い合わせ",
          title="お問い合わせ・無料見積り｜株式会社Crastore",
          desc="株式会社Crastoreへのお問い合わせ。フォーム（24時間受付）・お電話・LINEで、写真1枚からご相談いただけます。相談・現地調査・お見積りまで無料です。"),
@@ -70,7 +62,7 @@ PAGES = [
 BY_KEY = {p["key"]: p for p in PAGES}
 
 # 各ページの英字見出し（ページ上部に大きく表示）
-EN = {"equipment": "EQUIPMENT", "carpentry": "CARPENTRY", "building": "REFORM", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
+EN = {"building": "REFORM", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
       "rust-proofing": "RUST PROOFING", "deodorize": "DEODORIZE", "company": "COMPANY", "contact": "CONTACT"}
 
 # ▼写真：WordPressの「メディア」にアップロードした画像のURLを入れると、その場所に写真が入ります。
@@ -78,15 +70,13 @@ EN = {"equipment": "EQUIPMENT", "carpentry": "CARPENTRY", "building": "REFORM", 
 #   hero は複数枚入れると自動でスライドショーになります（3〜5枚、横長がおすすめ）。
 PHOTOS = {
     "hero": [],
-    "equipment": "",   # トップの大きな枠（給湯器・設備）
-    "carpentry": "",   # トップの大きな枠（大工工事）
     "building": "",
     "ship-interior": "",
     "rust-proofing": "",
     "deodorize": "",
     "fire-insurance": "",
     "company": "",
-    # 各ページの工事タイル（equipment-1〜6、carpentry-1〜6、building-1〜6、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
+    # 各ページの工事タイル（building-1〜6 はトップとリフォーム工事ページの設備6枚、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
     # 例: "building-1": "https://crastore.xyz/wp-content/uploads/2026/12/naisou.jpg",
 }
 
@@ -118,6 +108,8 @@ ICONS = {
     "wallpaper": '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M9 11h6M9 15h6"/>',
     "roof": '<path d="M2 12l10-8 10 8"/><path d="M12 12c1.5 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2.2 2-4z"/>',
     "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    "electric": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "trowel": '<path d="M3 15l9-9 6 6-9 9H3z"/><path d="M15 9l3-3a2 2 0 0 1 3 3l-3 3"/>',
     "wrench": '<path d="M15 4a4 4 0 0 0-4.7 5.3L4 15.6 8.4 20l6.3-6.3A4 4 0 0 0 20 9l-2.5 2.5-3-3L17 6a4 4 0 0 0-2-2z"/>',
     "building": '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
     "ship-interior": '<path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/>',
@@ -242,9 +234,7 @@ def cta_band(title, lead):
 
 
 RELATED_TEXT = {
-    "equipment": "給湯器・トイレ・キッチン・浴室",
-    "carpentry": "間取り変更・造作・建具・床",
-    "building": "内装・外壁・屋根・原状回復",
+    "building": "設備の交換から内装・外装まで",
     "fire-insurance": "台風・雨漏りの被害の修繕",
     "ship-interior": "船室の床・壁・天井、外部の工事",
     "rust-proofing": "5,500円／㎡（税込6,050円）",
@@ -253,14 +243,14 @@ RELATED_TEXT = {
 
 
 def related(current):
-    keys = [k for k in ("equipment", "carpentry", "building", "fire-insurance", "rust-proofing", "deodorize", "ship-interior") if k != current]
+    keys = [k for k in ("building", "fire-insurance", "rust-proofing", "deodorize", "ship-interior") if k != current]
     items = "\n".join(
         f'        <a href="{url(k)}">{icon(k)}<span>{BY_KEY[k]["name"]}<small>{RELATED_TEXT[k]}</small></span></a>'
         for k in keys)
     return f'''<section class="related-sec" aria-labelledby="relTitle">
     <div class="wrap">
-      <p class="sec-label">Other Services</p>
-      <h2 class="sec-title" id="relTitle">建物のことは、まとめてどうぞ</h2>
+      <p class="sec-label">And More</p>
+      <h2 class="sec-title" id="relTitle">そのほかの工事</h2>
       <div class="related">
 {items}
       </div>
@@ -283,12 +273,14 @@ def flow():
 
 
 def header(page):
+    nav = [("building", "リフォーム工事", url("building")),
+           ("others", "そのほかの工事", f"{SITE}/#others"),
+           ("company", "会社概要", url("company")),
+           ("contact", "お問い合わせ", url("contact"))]
     links = []
-    for p in PAGES:
-        if not p["nav"]:
-            continue
-        cur = ' aria-current="page"' if p["key"] == page["key"] else ""
-        links.append(f'      <a href="{url(p["key"])}"{cur}>{p["nav"]}</a>')
+    for key, label, href in nav:
+        cur = ' aria-current="page"' if key == page["key"] else ""
+        links.append(f'      <a href="{href}"{cur}>{label}</a>')
     return f'''<header class="cl-header">
   <div class="wrap header-inner">
     <a href="{SITE}/" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>

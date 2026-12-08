@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>会社概要｜株式会社Crastore（大阪市中央区）</title>
-<meta name="description" content="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。">
+<meta name="description" content="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。リフォーム工事を中心に、建物のことを幅広くお引き受けしています。">
 <style>body{margin:0}</style>
 </head>
 <body>
@@ -17,7 +17,7 @@
 
   ▼ 検索結果に出る文言（SEOプラグインや「抜粋」欄があれば設定）
   タイトル : 会社概要｜株式会社Crastore（大阪市中央区）
-  説明文   : 株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。
+  説明文   : 株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。リフォーム工事を中心に、建物のことを幅広くお引き受けしています。
 
   このファイルは build.py で自動生成しています。直接直さず src/ を直して作り直してください。
   「要確認」で検索すると、事実の確認・追記が必要な箇所が見つかります。
@@ -905,6 +905,22 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .cat-tag { justify-self: start; }
 #crastore-lp .others a { position: relative; }
 #crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
+#crastore-lp .trades { margin-top: 20px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+#crastore-lp .trades li { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 8px; text-align: center; }
+#crastore-lp .trades b { font-size: 15.5px; }
+#crastore-lp .trades-h { margin-top: 48px; }
+#crastore-lp .tip { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+#crastore-lp .tip b { color: var(--accent-deep); }
+#crastore-lp .more-btn { margin-top: 28px; }
+#crastore-lp .others.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  #crastore-lp .trades { grid-template-columns: repeat(3, 1fr); }
+  #crastore-lp .others.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #crastore-lp .trades li { padding: 14px 6px; }
+  #crastore-lp .trades b { font-size: 14px; }
+}
 </style>
 
 <div id="crastore-lp">
@@ -914,9 +930,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="equipment.html">給湯器・設備</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
+      <a href="index.html#others">そのほかの工事</a>
       <a href="company.html" aria-current="page">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -978,9 +993,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
             <tr><th scope="row">営業時間</th><td>9:00〜17:00</td></tr>
             <tr><th scope="row">対応エリア</th><td>大阪府を中心に対応<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></td></tr>
             <tr><th scope="row">事業内容</th><td>
-              <a href="equipment.html">給湯器・設備の交換</a>（給湯器・トイレ・キッチン・浴室・洗面台）<br>
-              <a href="carpentry.html">大工工事</a>（間取り変更・造作・建具・床）<br>
-              <a href="building.html">リフォーム・修繕</a>（内装・外壁・屋根・原状回復）<br>
+              <a href="building.html">リフォーム工事</a>（設備・大工・電気・クロス・塗装・左官など）<br>
               <a href="fire-insurance.html">火災保険を使った修繕</a>／<a href="rust-proofing.html">錆止め</a>／<a href="deodorize.html">除菌・消臭</a>／<a href="ship-interior.html">船の内装</a>
             </td></tr>
             <tr><th scope="row">登録</th><td>適格請求書発行事業者（登録番号 T9122001026672）</td></tr>
@@ -1030,9 +1043,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="equipment.html">給湯器・設備の交換</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>

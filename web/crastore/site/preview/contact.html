@@ -905,6 +905,22 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .cat-tag { justify-self: start; }
 #crastore-lp .others a { position: relative; }
 #crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
+#crastore-lp .trades { margin-top: 20px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+#crastore-lp .trades li { display: flex; flex-direction: column; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 8px; text-align: center; }
+#crastore-lp .trades b { font-size: 15.5px; }
+#crastore-lp .trades-h { margin-top: 48px; }
+#crastore-lp .tip { margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+#crastore-lp .tip b { color: var(--accent-deep); }
+#crastore-lp .more-btn { margin-top: 28px; }
+#crastore-lp .others.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) {
+  #crastore-lp .trades { grid-template-columns: repeat(3, 1fr); }
+  #crastore-lp .others.four { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  #crastore-lp .trades li { padding: 14px 6px; }
+  #crastore-lp .trades b { font-size: 14px; }
+}
 </style>
 
 <div id="crastore-lp">
@@ -914,9 +930,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="equipment.html">給湯器・設備</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
+      <a href="index.html#others">そのほかの工事</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html" aria-current="page">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -978,7 +993,6 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
         <li>場所（市区町村まで）</li>
         <li>いつ頃までに直したいか</li>
         <li>給湯器などの設備は、本体の型番シール</li>
-        <li>大工工事は、おおよその寸法やイメージ</li>
         <li>他社で断られた場合は、その理由</li>
       </ul>
     </div>
@@ -1032,9 +1046,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="equipment.html">給湯器・設備の交換</a>
-      <a href="carpentry.html">大工工事</a>
-      <a href="building.html">リフォーム・修繕</a>
+      <a href="building.html">リフォーム工事</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>
