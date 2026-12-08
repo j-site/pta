@@ -1,0 +1,64 @@
+
+  <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      {{crumb}}
+      <h1 id="heroTitle">大工工事</h1>
+      <p class="hero-lead">棚ひとつから、間取りの変更まで。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="{{form}}" target="_blank" rel="noopener">写真を送って無料見積り{{newwin}}</a>
+        <a class="btn-tel-hero" href="{{tellink}}"><span class="num">{{tel}}</span><span class="sub">{{hours}}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <p class="sec-label">Carpentry</p>
+      <h2 class="sec-title" id="worksTitle">こんな大工工事を</h2>
+      <!-- ▼要確認: 実際に対応する工事だけを残してください -->
+      <div class="tiles">
+        {{tile:carpentry-1||間取りの変更||壁を抜く・部屋を分ける||layout}}
+        {{tile:carpentry-2||造作棚・収納||サイズぴったりに||shelf}}
+        {{tile:carpentry-3||ドア・建具||交換・建て付けの調整||door}}
+        {{tile:carpentry-4||床の張り替え||きしみ・沈みの下地から||floor}}
+        {{tile:carpentry-5||和室を洋室に||畳からフローリングへ||room}}
+        {{tile:carpentry-6||店舗の造作||カウンター・什器||store}}
+      </div>
+    </div>
+  </section>
+
+  <section class="soft" id="points" aria-labelledby="pointsTitle">
+    <div class="wrap">
+      <p class="sec-label">Points</p>
+      <h2 class="sec-title" id="pointsTitle">大工工事をまとめて頼める理由</h2>
+      <ul class="short-list">
+        <li class="reveal"><b>小さな工事から</b><small>棚1枚・扉1枚でもどうぞ</small></li>
+        <li class="reveal"><b>仕上げまで一社で</b><small>クロス・設備もまとめて</small></li>
+        <li class="reveal"><b>下地から直す</b><small>見えない部分も確認します</small></li>
+      </ul>
+      {{seccta:大工工事を相談する（無料）}}
+    </div>
+  </section>
+
+  {{flow}}
+
+  <section class="soft" id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="sec-label">Q&amp;A</p>
+      <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
+      <div class="faq-list">
+        <details>
+          <summary>扉の建て付けだけでも頼めますか？</summary>
+          <div class="ans">はい。1か所からお受けします。</div>
+        </details>
+        <details>
+          <summary>マンションでも間取りを変えられますか？</summary>
+          <div class="ans">建物の構造と管理規約によります。現地で確認してお伝えします。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {{related}}
+
+  {{cta:つくりたい・直したい場所の写真を、1枚。||大まかなイメージだけでも大丈夫です。}}

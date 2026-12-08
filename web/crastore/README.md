@@ -7,16 +7,21 @@
 各ページとも **固定ページを1つ作り、「カスタムHTML」ブロックに `site/dist/` のファイルを丸ごと貼り付けて公開** します。
 URLスラッグはページ間のリンクと一致させる必要があるため、必ず下の表の通りにしてください。
 
-| ページ | 貼り付けるファイル | URLスラッグ | 公開URL |
+| ページ | 貼り付けるファイル | URLスラッグ | メニュー |
 | --- | --- | --- | --- |
-| ホーム | `wp-home.html` | （自由） | https://crastore.xyz/ ※設定→表示設定でホームページに指定 |
-| 建築工事・リフォーム | `wp-building.html` | `building` | https://crastore.xyz/building/ |
-| 火災保険を使った修繕 | `wp-fire-insurance.html` | `fire-insurance` | https://crastore.xyz/fire-insurance/ |
-| 船の内装工事 | `wp-ship-interior.html` | `ship-interior` | https://crastore.xyz/ship-interior/ （既存ページを差し替え） |
-| 錆止め | `wp-rust-proofing.html` | `rust-proofing` | https://crastore.xyz/rust-proofing/ |
-| 室内の除菌・消臭 | `wp-deodorize.html` | `deodorize` | https://crastore.xyz/deodorize/ |
-| 会社概要 | `wp-company.html` | `company` | https://crastore.xyz/company/ |
-| お問い合わせ | `wp-contact.html` | `contact` | https://crastore.xyz/contact/ |
+| ホーム | `wp-home.html` | （自由。表示設定でホームページに指定） | － |
+| 給湯器・設備の交換 | `wp-equipment.html` | `equipment` | ○（新規） |
+| 大工工事 | `wp-carpentry.html` | `carpentry` | ○（新規） |
+| リフォーム・修繕 | `wp-building.html` | `building` | ○ |
+| 会社概要 | `wp-company.html` | `company` | ○ |
+| お問い合わせ | `wp-contact.html` | `contact` | ○ |
+| 火災保険を使った修繕 | `wp-fire-insurance.html` | `fire-insurance` | トップ・フッターから |
+| 錆止め | `wp-rust-proofing.html` | `rust-proofing` | トップ・フッターから |
+| 室内の除菌・消臭 | `wp-deodorize.html` | `deodorize` | トップ・フッターから |
+| 船の内装工事 | `wp-ship-interior.html` | `ship-interior` | トップ・フッターから |
+
+2026年12月：利益になりやすい「給湯器・設備の交換」「大工工事」を主役にし、ほかの工事は
+「そのほか、建物のことは何でも」に小さく並べる構成にしました。メニューは5つに絞っています。
 
 - 同じスラッグのページ（下書き・ゴミ箱を含む）が既にあると、WordPressが `building-2` のように番号を付けます。
   その場合は古いページを完全に削除してから付け直してください。

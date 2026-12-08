@@ -1,0 +1,67 @@
+
+  <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      {{crumb}}
+      <h1 id="heroTitle">給湯器・設備の交換</h1>
+      <p class="hero-lead">お湯が出ない。水が止まらない。まずは写真を1枚。</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="{{form}}" target="_blank" rel="noopener">写真を送って無料見積り{{newwin}}</a>
+        <a class="btn-tel-hero" href="{{tellink}}"><span class="num">{{tel}}</span><span class="sub">{{hours}}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <p class="sec-label">Equipment</p>
+      <h2 class="sec-title" id="worksTitle">交換できる設備</h2>
+      <!-- ▼要確認: 実際に対応する設備だけを残してください。ガス給湯器の交換に必要な資格（ガス機器設置・液化石油ガス設備士など）の保有状況も確認してください -->
+      <div class="tiles">
+        {{tile:equipment-1||給湯器||ガス給湯器・ふろ給湯器||equipment}}
+        {{tile:equipment-2||エコキュート||電気温水器からの交換も||tank}}
+        {{tile:equipment-3||トイレ||便器・温水洗浄便座||toilet}}
+        {{tile:equipment-4||キッチン||システムキッチン・コンロ||kitchen}}
+        {{tile:equipment-5||浴室||ユニットバス・水栓||bath}}
+        {{tile:equipment-6||洗面台・水栓||蛇口1つから||basin}}
+      </div>
+      <!-- ▼価格表を載せると問い合わせが増えやすい分野です。目安の価格が決まったらお知らせください -->
+    </div>
+  </section>
+
+  <section class="soft" id="photo" aria-labelledby="photoTitle">
+    <div class="wrap">
+      <p class="sec-label">Easy</p>
+      <h2 class="sec-title" id="photoTitle">型番の写真で、見積りが出せます</h2>
+      <ol class="steps3">
+        <li class="reveal"><span>01</span><b>本体の型番シールを撮る</b><small>分からなければ本体全体でOK</small></li>
+        <li class="reveal"><span>02</span><b>フォームかLINEで送る</b><small>24時間受付</small></li>
+        <li class="reveal"><span>03</span><b>お見積り</b><small>ここまで無料</small></li>
+      </ol>
+      {{seccta:設備の交換を相談する（無料）}}
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <p class="sec-label">Q&amp;A</p>
+      <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
+      <div class="faq-list">
+        <details>
+          <summary>型番が分かりません。</summary>
+          <div class="ans">本体の写真だけで大丈夫です。こちらで確認します。</div>
+        </details>
+        <details>
+          <summary>修理と交換、どちらがいいですか？</summary>
+          <div class="ans">年数と症状を見て、両方の費用をお伝えします。</div>
+        </details>
+        <details>
+          <summary>見積りだけでも大丈夫ですか？</summary>
+          <div class="ans">大丈夫です。お断りいただいても構いません。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  {{related}}
+
+  {{cta:設備の写真を、送ってください。||型番か本体の写真があれば、すぐ見積れます。}}

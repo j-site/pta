@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>会社概要｜株式会社Crastore（大阪市中央区）</title>
-<meta name="description" content="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。建築・船舶・錆止め・除菌消臭の4つの事業を行っています。">
+<meta name="description" content="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。">
 <style>body{margin:0}</style>
 </head>
 <body>
@@ -17,7 +17,7 @@
 
   ▼ 検索結果に出る文言（SEOプラグインや「抜粋」欄があれば設定）
   タイトル : 会社概要｜株式会社Crastore（大阪市中央区）
-  説明文   : 株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。建築・船舶・錆止め・除菌消臭の4つの事業を行っています。
+  説明文   : 株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。
 
   このファイルは build.py で自動生成しています。直接直さず src/ を直して作り直してください。
   「要確認」で検索すると、事実の確認・追記が必要な箇所が見つかります。
@@ -852,6 +852,59 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
 }
 #crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
+
+/* =====================================================================
+   2026年12月 設備・大工工事を主役にした版
+   ===================================================================== */
+#crastore-lp .hero-main h1 { font-size: clamp(36px, 6.6vw, 76px); line-height: 1.35; }
+#crastore-lp .hero-main .hero-lead { font-size: clamp(17px, 2vw, 22px); color: #e3e7ec; font-weight: 500; }
+
+#crastore-lp .promise { background: var(--accent-btn); color: #fff; }
+#crastore-lp .promise ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; padding-top: 18px; padding-bottom: 18px; }
+#crastore-lp .promise li { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+#crastore-lp .promise b { font-size: 22px; font-weight: 900; margin: 0 2px; }
+
+#crastore-lp .main-svc { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#crastore-lp .msvc { display: block; border-radius: var(--radius); overflow: hidden; background: var(--paper); border: 1px solid var(--line); transition: box-shadow .25s, transform .25s; }
+#crastore-lp .msvc:hover { box-shadow: 0 18px 44px rgba(20,23,28,.14); transform: translateY(-4px); }
+#crastore-lp .msvc .ph { border-radius: 0; aspect-ratio: 16 / 10; }
+#crastore-lp .msvc-body { padding: 24px 28px 28px; }
+#crastore-lp .msvc h3 { font-family: var(--font-head); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: .04em; line-height: 1.35; margin-top: 2px; }
+#crastore-lp .msvc .eyebrow { font-size: 22px; letter-spacing: .05em; }
+#crastore-lp .msvc .kw { margin-top: 8px; font-size: 15px; color: var(--muted); }
+#crastore-lp .msvc .go { display: inline-flex; gap: 10px; margin-top: 16px; font-weight: 700; color: var(--accent-deep); }
+#crastore-lp .msvc .go::after { content: "→"; font-family: var(--font-en); transition: transform .2s; }
+#crastore-lp .msvc:hover .go::after { transform: translateX(5px); }
+
+#crastore-lp .others { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+#crastore-lp .others a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 10px;
+  font-weight: 700; font-size: 15px; line-height: 1.4; height: 100%; transition: border-color .2s, transform .2s;
+}
+#crastore-lp .others a:hover { border-color: var(--accent); transform: translateY(-2px); }
+#crastore-lp .others em {
+  font-style: normal; font-family: var(--font-en); font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  background: var(--accent-deep); color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px;
+}
+
+@media (max-width: 900px) {
+  #crastore-lp .main-svc { grid-template-columns: 1fr; gap: 20px; }
+  #crastore-lp .others { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  #crastore-lp .others { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #crastore-lp .others a { flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 14px; font-size: 14px; }
+  #crastore-lp .others .svc-icon { width: 38px; height: 38px; }
+  #crastore-lp .others .svc-icon svg { width: 21px; height: 21px; }
+  #crastore-lp .promise ul { gap: 4px 20px; }
+  #crastore-lp .promise li { font-size: 14px; }
+  #crastore-lp .promise b { font-size: 18px; }
+  #crastore-lp .msvc-body { padding: 18px 20px 22px; }
+}
+#crastore-lp .cat-tag { justify-self: start; }
+#crastore-lp .others a { position: relative; }
+#crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
 </style>
 
 <div id="crastore-lp">
@@ -861,11 +914,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="building.html">建築</a>
-      <a href="fire-insurance.html">火災保険</a>
-      <a href="ship-interior.html">船の内装</a>
-      <a href="rust-proofing.html">錆止め</a>
-      <a href="deodorize.html">除菌・消臭</a>
+      <a href="equipment.html">給湯器・設備</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html">リフォーム・修繕</a>
       <a href="company.html" aria-current="page">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -884,7 +935,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <p class="hero-en" aria-hidden="true">COMPANY</p><nav class="crumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>会社概要</span></nav>
       <p class="hero-tag">Company</p>
       <h1 id="heroTitle">会社概要</h1>
-      <p class="hero-lead">大阪・船場の建設会社です。頼み先に困る工事の窓口でありたいと考えています。</p>
+      <p class="hero-lead">大阪・船場の建設会社です。建物のことは、まとめてお任せください。</p>
     </div>
   </section>
 
@@ -927,11 +978,10 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
             <tr><th scope="row">営業時間</th><td>9:00〜17:00</td></tr>
             <tr><th scope="row">対応エリア</th><td>大阪府を中心に対応<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></td></tr>
             <tr><th scope="row">事業内容</th><td>
-              <a href="building.html">建築工事・リフォーム</a>（改修・水まわり・原状回復・部分補修）<br>
-              <a href="fire-insurance.html">火災保険を使った建物の修繕</a>（被害調査・書類作成・施工）<br>
-              <a href="ship-interior.html">船の内装・外装工事</a><br>
-              <a href="rust-proofing.html">錆止め施工</a>（錆を変化させて再発を抑える工法）<br>
-              <a href="deodorize.html">室内の除菌・消臭</a>
+              <a href="equipment.html">給湯器・設備の交換</a>（給湯器・トイレ・キッチン・浴室・洗面台）<br>
+              <a href="carpentry.html">大工工事</a>（間取り変更・造作・建具・床）<br>
+              <a href="building.html">リフォーム・修繕</a>（内装・外壁・屋根・原状回復）<br>
+              <a href="fire-insurance.html">火災保険を使った修繕</a>／<a href="rust-proofing.html">錆止め</a>／<a href="deodorize.html">除菌・消臭</a>／<a href="ship-interior.html">船の内装</a>
             </td></tr>
             <tr><th scope="row">登録</th><td>適格請求書発行事業者（登録番号 T9122001026672）</td></tr>
             <tr><th scope="row">Instagram</th><td><a href="https://www.instagram.com/crastore_inc/" target="_blank" rel="noopener">@crastore_inc</a>（施工の様子を公開しています）</td></tr>
@@ -950,7 +1000,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <h2 class="sec-title" id="contactTitle">お問い合わせは、お気軽に。</h2>
       <p class="sec-lead">どのご相談も、写真1枚から。</p>
       <div class="contact-actions">
-        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）<span class="sr-only">（別ウィンドウで開きます）</span></a>
+        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="contact-tel" href="tel:05037003996">
           <span class="num">050-3700-3996</span>
           <span class="hours">受付 9:00〜17:00</span>
@@ -958,9 +1008,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       </div>
       <p class="line-cta"><span>LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       <p class="cta-note">
-        <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
-        <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>
-        <span><span class="ck" aria-hidden="true">✓</span>しつこい営業なし</span>
+        <span><span class="ck" aria-hidden="true">✓</span>24時間受付</span>
+        <span><span class="ck" aria-hidden="true">✓</span>見積りまで無料</span>
+        <span><span class="ck" aria-hidden="true">✓</span>お断りOK</span>
       </p>
     </div>
   </section>
@@ -980,11 +1030,13 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="building.html">建築工事・リフォーム</a>
+      <a href="equipment.html">給湯器・設備の交換</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html">リフォーム・修繕</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
-      <a href="ship-interior.html">船の内装工事</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>
+      <a href="ship-interior.html">船の内装工事</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
     </nav>

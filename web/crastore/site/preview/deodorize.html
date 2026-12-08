@@ -852,6 +852,59 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
 }
 #crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
+
+/* =====================================================================
+   2026年12月 設備・大工工事を主役にした版
+   ===================================================================== */
+#crastore-lp .hero-main h1 { font-size: clamp(36px, 6.6vw, 76px); line-height: 1.35; }
+#crastore-lp .hero-main .hero-lead { font-size: clamp(17px, 2vw, 22px); color: #e3e7ec; font-weight: 500; }
+
+#crastore-lp .promise { background: var(--accent-btn); color: #fff; }
+#crastore-lp .promise ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; padding-top: 18px; padding-bottom: 18px; }
+#crastore-lp .promise li { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+#crastore-lp .promise b { font-size: 22px; font-weight: 900; margin: 0 2px; }
+
+#crastore-lp .main-svc { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#crastore-lp .msvc { display: block; border-radius: var(--radius); overflow: hidden; background: var(--paper); border: 1px solid var(--line); transition: box-shadow .25s, transform .25s; }
+#crastore-lp .msvc:hover { box-shadow: 0 18px 44px rgba(20,23,28,.14); transform: translateY(-4px); }
+#crastore-lp .msvc .ph { border-radius: 0; aspect-ratio: 16 / 10; }
+#crastore-lp .msvc-body { padding: 24px 28px 28px; }
+#crastore-lp .msvc h3 { font-family: var(--font-head); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: .04em; line-height: 1.35; margin-top: 2px; }
+#crastore-lp .msvc .eyebrow { font-size: 22px; letter-spacing: .05em; }
+#crastore-lp .msvc .kw { margin-top: 8px; font-size: 15px; color: var(--muted); }
+#crastore-lp .msvc .go { display: inline-flex; gap: 10px; margin-top: 16px; font-weight: 700; color: var(--accent-deep); }
+#crastore-lp .msvc .go::after { content: "→"; font-family: var(--font-en); transition: transform .2s; }
+#crastore-lp .msvc:hover .go::after { transform: translateX(5px); }
+
+#crastore-lp .others { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+#crastore-lp .others a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 10px;
+  font-weight: 700; font-size: 15px; line-height: 1.4; height: 100%; transition: border-color .2s, transform .2s;
+}
+#crastore-lp .others a:hover { border-color: var(--accent); transform: translateY(-2px); }
+#crastore-lp .others em {
+  font-style: normal; font-family: var(--font-en); font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  background: var(--accent-deep); color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px;
+}
+
+@media (max-width: 900px) {
+  #crastore-lp .main-svc { grid-template-columns: 1fr; gap: 20px; }
+  #crastore-lp .others { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  #crastore-lp .others { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #crastore-lp .others a { flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 14px; font-size: 14px; }
+  #crastore-lp .others .svc-icon { width: 38px; height: 38px; }
+  #crastore-lp .others .svc-icon svg { width: 21px; height: 21px; }
+  #crastore-lp .promise ul { gap: 4px 20px; }
+  #crastore-lp .promise li { font-size: 14px; }
+  #crastore-lp .promise b { font-size: 18px; }
+  #crastore-lp .msvc-body { padding: 18px 20px 22px; }
+}
+#crastore-lp .cat-tag { justify-self: start; }
+#crastore-lp .others a { position: relative; }
+#crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
 </style>
 
 <div id="crastore-lp">
@@ -861,11 +914,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="building.html">建築</a>
-      <a href="fire-insurance.html">火災保険</a>
-      <a href="ship-interior.html">船の内装</a>
-      <a href="rust-proofing.html">錆止め</a>
-      <a href="deodorize.html" aria-current="page">除菌・消臭</a>
+      <a href="equipment.html">給湯器・設備</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html">リフォーム・修繕</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -946,12 +997,14 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="related-sec" aria-labelledby="relTitle">
     <div class="wrap">
       <p class="sec-label">Other Services</p>
-      <h2 class="sec-title" id="relTitle">ほかの事業も、ひとつの窓口で</h2>
+      <h2 class="sec-title" id="relTitle">建物のことは、まとめてどうぞ</h2>
       <div class="related">
-        <a href="building.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span>建築工事・リフォーム<small>改修・リフォーム・原状回復</small></span></a>
+        <a href="equipment.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M12 7c1.6 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .5-2 2-3.7z"/><path d="M9 21v-3M15 21v-3"/></svg></span><span>給湯器・設備の交換<small>給湯器・トイレ・キッチン・浴室</small></span></a>
+        <a href="carpentry.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5l3 3v3h-3l-2-2"/><path d="M15 7L5 17a2.1 2.1 0 0 0 3 3l10-10"/></svg></span><span>大工工事<small>間取り変更・造作・建具・床</small></span></a>
+        <a href="building.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></span><span>リフォーム・修繕<small>内装・外壁・屋根・原状回復</small></span></a>
         <a href="fire-insurance.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></span><span>火災保険を使った修繕<small>台風・雨漏りの被害の修繕</small></span></a>
-        <a href="ship-interior.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg></span><span>船の内装工事<small>船室の床・壁・天井、外部の工事</small></span></a>
         <a href="rust-proofing.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>錆止め<small>5,500円／㎡（税込6,050円）</small></span></a>
+        <a href="ship-interior.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg></span><span>船の内装工事<small>船室の床・壁・天井、外部の工事</small></span></a>
       </div>
     </div>
   </section>
@@ -962,7 +1015,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <h2 class="sec-title" id="contactTitle">臭いのお悩み、まずはご相談ください。</h2>
       <p class="sec-lead">お部屋の状況を伺って、方法をお伝えします。</p>
       <div class="contact-actions">
-        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）<span class="sr-only">（別ウィンドウで開きます）</span></a>
+        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="contact-tel" href="tel:05037003996">
           <span class="num">050-3700-3996</span>
           <span class="hours">受付 9:00〜17:00</span>
@@ -970,9 +1023,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       </div>
       <p class="line-cta"><span>LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       <p class="cta-note">
-        <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
-        <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>
-        <span><span class="ck" aria-hidden="true">✓</span>しつこい営業なし</span>
+        <span><span class="ck" aria-hidden="true">✓</span>24時間受付</span>
+        <span><span class="ck" aria-hidden="true">✓</span>見積りまで無料</span>
+        <span><span class="ck" aria-hidden="true">✓</span>お断りOK</span>
       </p>
     </div>
   </section>
@@ -992,11 +1045,13 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="building.html">建築工事・リフォーム</a>
+      <a href="equipment.html">給湯器・設備の交換</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html">リフォーム・修繕</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
-      <a href="ship-interior.html">船の内装工事</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>
+      <a href="ship-interior.html">船の内装工事</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
     </nav>

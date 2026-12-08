@@ -30,31 +30,39 @@ NEW_WIN = '<span class="sr-only">（別ウィンドウで開きます）</span>'
 # ページの定義。slug は WordPress の固定ページの「URLスラッグ」と一致させる
 PAGES = [
     dict(key="home", slug="", nav=None, name="ホーム",
-         title="大阪の建設会社｜建築・船の内装工事・錆止め・除菌消臭｜株式会社Crastore",
-         desc="大阪・船場の建設会社、株式会社Crastore（クラストア）。建物の改修・修繕、火災保険を使った修繕、船の内装・外装工事、錆を変化させて再発を抑える錆止め、室内の除菌・消臭に対応。写真1枚から無料でお見積りします。"),
-    dict(key="building", slug="building", nav="建築", name="建築工事・リフォーム",
-         title="建築工事・リフォーム・原状回復｜大阪の株式会社Crastore",
-         desc="大阪の建築工事・リフォームなら株式会社Crastore。内装・外装、水まわり、原状回復、壁一か所の部分補修まで。他社で断られた工事もご相談ください。写真1枚から無料でお見積り。",
-         service="建築工事・リフォーム"),
-    dict(key="fire-insurance", slug="fire-insurance", nav="火災保険", name="火災保険を使った修繕",
+         title="大阪の給湯器交換・設備工事・大工工事｜株式会社Crastore",
+         desc="大阪の給湯器交換・トイレやキッチンなど設備の取り替え、大工工事なら株式会社Crastore（クラストア）。リフォーム・修繕など建物のことは何でもご相談ください。写真1枚から無料でお見積りします。"),
+    dict(key="equipment", slug="equipment", nav="給湯器・設備", name="給湯器・設備の交換",
+         title="給湯器交換・トイレ・キッチン・浴室など設備の取り替え｜大阪の株式会社Crastore",
+         desc="大阪の給湯器交換、トイレ・キッチン・浴室・洗面台・水栓など設備の取り替えなら株式会社Crastore。給湯器の型番シールの写真を送るだけでお見積りします。見積り無料。",
+         service="給湯器・住宅設備の交換"),
+    dict(key="carpentry", slug="carpentry", nav="大工工事", name="大工工事",
+         title="大工工事（間取り変更・造作棚・建具・床）｜大阪の株式会社Crastore",
+         desc="大阪の大工工事なら株式会社Crastore。間取りの変更、造作棚・収納、ドアや建具の交換・調整、床の張り替えと下地補修、店舗の造作まで。棚ひとつからご相談ください。見積り無料。",
+         service="大工工事"),
+    dict(key="building", slug="building", nav="リフォーム・修繕", name="リフォーム・修繕",
+         title="リフォーム・修繕（内装・外壁・屋根・原状回復）｜大阪の株式会社Crastore",
+         desc="大阪のリフォーム・修繕なら株式会社Crastore。クロス・床、外壁・塗装、屋根・雨漏り、原状回復、部分補修、店舗の内装まで、建物のことは何でもご相談ください。見積り無料。",
+         service="リフォーム・修繕"),
+    dict(key="fire-insurance", slug="fire-insurance", nav=None, name="火災保険を使った修繕",
          title="火災保険を使った修繕（台風・雨漏り）｜大阪の株式会社Crastore",
          desc="台風・大雨・雪などで壊れた屋根・外壁・雨樋の修繕。保険金を決めるのは保険会社です。株式会社Crastoreは被害調査と、事実に基づく写真・所見・修理見積書の作成、施工を行います。成功報酬はいただきません。",
          service="火災保険を活用した建物の修繕"),
-    dict(key="ship-interior", slug="ship-interior", nav="船の内装", name="船の内装工事",
-         title="船の内装工事・船室リフォーム｜大阪の株式会社Crastore",
-         desc="船の内装工事・船室のリフォームなら大阪の株式会社Crastore。床・壁・天井の張り替え、収納の取り付け、部分補修から船の外部の工事まで。湿気・揺れ・狭い空間など船ならではの条件に合わせて施工します。",
-         service="船の内装工事・船室のリフォーム"),
-    dict(key="rust-proofing", slug="rust-proofing", nav="錆止め", name="錆止め",
+    dict(key="rust-proofing", slug="rust-proofing", nav=None, name="錆止め",
          title="錆止め工事 5,500円/㎡（税別）｜錆を変化させて再発を抑える｜株式会社Crastore",
          desc="塗装の下塗りではなく、錆そのものを変化させて再発を抑える錆止め。鉄骨階段・手すり・門扉・トタン屋根などに。錆止めだけのご依頼OK。1㎡あたり5,500円（税込6,050円）。大阪の株式会社Crastore。",
          service="錆止め施工"),
-    dict(key="deodorize", slug="deodorize", nav="除菌・消臭", name="室内の除菌・消臭",
+    dict(key="deodorize", slug="deodorize", nav=None, name="室内の除菌・消臭",
          title="室内の除菌・消臭（タバコ・ペット・カビの臭い）｜大阪の株式会社Crastore",
          desc="壁紙や床に染みついたタバコ・ペット・カビの臭い、退去後や長く閉め切った部屋の除菌・消臭。原因と建材の状態を確認して方法をご提案し、必要に応じて内装工事と組み合わせます。大阪の株式会社Crastore。",
          service="室内の除菌・消臭"),
+    dict(key="ship-interior", slug="ship-interior", nav=None, name="船の内装工事",
+         title="船の内装工事・船室リフォーム｜大阪の株式会社Crastore",
+         desc="船の内装工事・船室のリフォームなら大阪の株式会社Crastore。床・壁・天井の張り替え、収納の取り付け、部分補修から船の外部の工事まで。湿気・揺れ・狭い空間など船ならではの条件に合わせて施工します。",
+         service="船の内装工事・船室のリフォーム"),
     dict(key="company", slug="company", nav="会社概要", name="会社概要",
          title="会社概要｜株式会社Crastore（大阪市中央区）",
-         desc="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。建築・船舶・錆止め・除菌消臭の4つの事業を行っています。"),
+         desc="株式会社Crastore（クラストア）の会社概要。大阪市中央区北久宝寺町の建設会社です。給湯器・設備の交換、大工工事、リフォーム・修繕など、建物のことを幅広くお引き受けしています。"),
     dict(key="contact", slug="contact", nav="お問い合わせ", name="お問い合わせ",
          title="お問い合わせ・無料見積り｜株式会社Crastore",
          desc="株式会社Crastoreへのお問い合わせ。フォーム（24時間受付）・お電話・LINEで、写真1枚からご相談いただけます。相談・現地調査・お見積りまで無料です。"),
@@ -62,7 +70,7 @@ PAGES = [
 BY_KEY = {p["key"]: p for p in PAGES}
 
 # 各ページの英字見出し（ページ上部に大きく表示）
-EN = {"building": "BUILDING", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
+EN = {"equipment": "EQUIPMENT", "carpentry": "CARPENTRY", "building": "REFORM", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
       "rust-proofing": "RUST PROOFING", "deodorize": "DEODORIZE", "company": "COMPANY", "contact": "CONTACT"}
 
 # ▼写真：WordPressの「メディア」にアップロードした画像のURLを入れると、その場所に写真が入ります。
@@ -70,14 +78,15 @@ EN = {"building": "BUILDING", "fire-insurance": "INSURANCE", "ship-interior": "M
 #   hero は複数枚入れると自動でスライドショーになります（3〜5枚、横長がおすすめ）。
 PHOTOS = {
     "hero": [],
-    "message": "",
+    "equipment": "",   # トップの大きな枠（給湯器・設備）
+    "carpentry": "",   # トップの大きな枠（大工工事）
     "building": "",
     "ship-interior": "",
     "rust-proofing": "",
     "deodorize": "",
     "fire-insurance": "",
     "company": "",
-    # 各ページの工事タイル（building-1〜6、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
+    # 各ページの工事タイル（equipment-1〜6、carpentry-1〜6、building-1〜6、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
     # 例: "building-1": "https://crastore.xyz/wp-content/uploads/2026/12/naisou.jpg",
 }
 
@@ -92,6 +101,24 @@ NEWS = [
 WORKS = []
 
 ICONS = {
+    "equipment": '<rect x="6" y="3" width="12" height="15" rx="2"/><path d="M12 7c1.6 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .5-2 2-3.7z"/><path d="M9 21v-3M15 21v-3"/>',
+    "carpentry": '<path d="M13 3h5l3 3v3h-3l-2-2"/><path d="M15 7L5 17a2.1 2.1 0 0 0 3 3l10-10"/>',
+    "tank": '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M10 9h4M10 13h4"/>',
+    "toilet": '<path d="M6 3h6v7H6z"/><path d="M4 10h14c0 4-3 6-6 6H9l-1 5h6"/>',
+    "kitchen": '<path d="M7 21V9a4 4 0 0 1 8 0v1"/><path d="M13 10h4"/><path d="M4 21h16"/>',
+    "bath": '<path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/>',
+    "basin": '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 11V5h3"/>',
+    "layout": '<rect x="3" y="4" width="18" height="16"/><path d="M12 4v7M12 15v5M3 12h6"/>',
+    "shelf": '<path d="M4 4v16M20 4v16M4 9h16M4 15h16"/>',
+    "door": '<path d="M6 21V3h12v18"/><path d="M4 21h16"/><circle cx="15" cy="12" r="1"/>',
+    "floor": '<path d="M3 17l9 4 9-4-9-4z"/><path d="M7.5 15l9 4M12 13l-4.5 2"/>',
+    "room": '<rect x="3" y="5" width="18" height="14"/><path d="M3 12h18M10 5v7"/>',
+    "store": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/>',
+    "roller": '<rect x="4" y="3" width="14" height="5" rx="1"/><path d="M18 5h2v5h-8v3"/><rect x="10.5" y="13" width="3" height="8" rx="1"/>',
+    "wallpaper": '<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M9 11h6M9 15h6"/>',
+    "roof": '<path d="M2 12l10-8 10 8"/><path d="M12 12c1.5 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2.2 2-4z"/>',
+    "key": '<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+    "wrench": '<path d="M15 4a4 4 0 0 0-4.7 5.3L4 15.6 8.4 20l6.3-6.3A4 4 0 0 0 20 9l-2.5 2.5-3-3L17 6a4 4 0 0 0-2-2z"/>',
     "building": '<path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/>',
     "ship-interior": '<path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/>',
     "rust-proofing": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -110,12 +137,12 @@ def icon(name):
             f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg></span>')
 
 
-def photo(key, alt="", label=None):
+def photo(key, alt="", label=None, ic_name=None):
     """写真があれば写真、なければアイコンの図版"""
     src = PHOTOS.get(key) or ""
     if src:
         return f'<figure class="ph"><img src="{src}" alt="{alt}" loading="lazy"></figure>'
-    base = key if key in ICONS else key.rsplit("-", 1)[0]
+    base = ic_name or (key if key in ICONS else key.rsplit("-", 1)[0])
     ic = ICONS.get(base, ICONS["building"])
     label = EN.get(key, "") if label is None else label
     lab = f"<span>{label}</span>" if label else ""
@@ -123,9 +150,9 @@ def photo(key, alt="", label=None):
             f'stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">{ic}</svg>{lab}</figure>')
 
 
-def tile(key, title, sub):
+def tile(key, title, sub, ic_name=None):
     """工事名を大きく見せる写真タイル"""
-    return (f'<div class="tile reveal">{photo(key, title, "")}'
+    return (f'<div class="tile reveal">{photo(key, title, "", ic_name)}'
             f'<h3>{title}</h3><p>{sub}</p></div>')
 
 
@@ -198,7 +225,7 @@ def cta_band(title, lead):
       <h2 class="sec-title" id="contactTitle">{title}</h2>
       <p class="sec-lead">{lead}</p>
       <div class="contact-actions">
-        <a class="btn-primary" href="{FORM}" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）{NEW_WIN}</a>
+        <a class="btn-primary" href="{FORM}" target="_blank" rel="noopener">写真を送って無料見積り{NEW_WIN}</a>
         <a class="contact-tel" href="{TEL_LINK}">
           <span class="num">{TEL}</span>
           <span class="hours">{HOURS}</span>
@@ -206,16 +233,18 @@ def cta_band(title, lead):
       </div>
       {line_cta("LINEでも気軽にどうぞ。")}
       <p class="cta-note">
-        <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
-        <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>
-        <span><span class="ck" aria-hidden="true">✓</span>しつこい営業なし</span>
+        <span><span class="ck" aria-hidden="true">✓</span>24時間受付</span>
+        <span><span class="ck" aria-hidden="true">✓</span>見積りまで無料</span>
+        <span><span class="ck" aria-hidden="true">✓</span>お断りOK</span>
       </p>
     </div>
   </section>'''
 
 
 RELATED_TEXT = {
-    "building": "改修・リフォーム・原状回復",
+    "equipment": "給湯器・トイレ・キッチン・浴室",
+    "carpentry": "間取り変更・造作・建具・床",
+    "building": "内装・外壁・屋根・原状回復",
     "fire-insurance": "台風・雨漏りの被害の修繕",
     "ship-interior": "船室の床・壁・天井、外部の工事",
     "rust-proofing": "5,500円／㎡（税込6,050円）",
@@ -224,14 +253,14 @@ RELATED_TEXT = {
 
 
 def related(current):
-    keys = [k for k in ("building", "fire-insurance", "ship-interior", "rust-proofing", "deodorize") if k != current]
+    keys = [k for k in ("equipment", "carpentry", "building", "fire-insurance", "rust-proofing", "deodorize", "ship-interior") if k != current]
     items = "\n".join(
         f'        <a href="{url(k)}">{icon(k)}<span>{BY_KEY[k]["name"]}<small>{RELATED_TEXT[k]}</small></span></a>'
         for k in keys)
     return f'''<section class="related-sec" aria-labelledby="relTitle">
     <div class="wrap">
       <p class="sec-label">Other Services</p>
-      <h2 class="sec-title" id="relTitle">ほかの事業も、ひとつの窓口で</h2>
+      <h2 class="sec-title" id="relTitle">建物のことは、まとめてどうぞ</h2>
       <div class="related">
 {items}
       </div>

@@ -2,8 +2,8 @@
   <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
     <div class="wrap hero-inner">
       {{crumb}}
-      <h1 id="heroTitle">建築工事・リフォーム</h1>
-      <p class="hero-lead">壁のキズ1枚から、他社で断られた工事まで。</p>
+      <h1 id="heroTitle">リフォーム・修繕</h1>
+      <p class="hero-lead">建物のことは、何でもご相談ください。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="{{form}}" target="_blank" rel="noopener">写真を送って無料見積り{{newwin}}</a>
         <a class="btn-tel-hero" href="{{tellink}}"><span class="num">{{tel}}</span><span class="sub">{{hours}}</span></a>
@@ -13,36 +13,24 @@
 
   <section id="works" aria-labelledby="worksTitle">
     <div class="wrap">
-      <p class="sec-label">Works</p>
+      <p class="sec-label">Reform</p>
       <h2 class="sec-title" id="worksTitle">対応できる工事</h2>
       <!-- ▼要確認: 実際に対応する工事だけを残してください -->
       <div class="tiles">
-        {{tile:building-1||内装リフォーム||クロス・床・建具の交換}}
-        {{tile:building-2||外装・屋根の補修||ひび・雨漏り・雨樋}}
-        {{tile:building-3||水まわり||浴室・トイレ・キッチン}}
-        {{tile:building-4||原状回復||賃貸物件の退去後に}}
-        {{tile:building-5||部分補修||穴・キズ・へこみ一か所から}}
-        {{tile:building-6||店舗の内装||店舗・事務所の改装}}
+        {{tile:building-1||クロス・床||張り替え||wallpaper}}
+        {{tile:building-2||外壁・塗装||ひび・剥がれ||roller}}
+        {{tile:building-3||屋根・雨漏り||瓦・雨樋も||roof}}
+        {{tile:building-4||原状回復||賃貸の退去後に||key}}
+        {{tile:building-5||部分補修||穴・キズ一か所から||wrench}}
+        {{tile:building-6||店舗の内装||店舗・事務所||store}}
       </div>
-    </div>
-  </section>
-
-  <section class="soft" id="refused" aria-labelledby="refusedTitle">
-    <div class="wrap">
-      <p class="sec-label">Refused?</p>
-      <h2 class="sec-title" id="refusedTitle">他社で断られた工事も、ご相談ください</h2>
-      <ul class="short-list">
-        <li class="reveal"><b>小さな工事も受けます</b><small>「規模が小さい」と断られた方へ</small></li>
-        <li class="reveal"><b>工種が多くてもまとめて</b><small>解体から仕上げまで一社で</small></li>
-        <li class="reveal"><b>保険が絡む修繕も</b><small>被害の調査・書類づくりから</small></li>
-      </ul>
       <div class="ins-banner reveal">
         <div>
           <p class="t">台風・大雨の被害は、火災保険の対象になることも。</p>
         </div>
         <a class="go" href="{{url:fire-insurance}}">火災保険を使った修繕 →</a>
       </div>
-      {{seccta:建物の修繕を相談する（無料）}}
+      {{seccta:リフォーム・修繕を相談する（無料）}}
     </div>
   </section>
 
@@ -54,16 +42,12 @@
       <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
       <div class="faq-list">
         <details>
-          <summary>壁の穴一か所だけでも頼めますか？</summary>
-          <div class="ans">はい。小さな工事でもお受けします。</div>
-        </details>
-        <details>
-          <summary>見積りだけでも大丈夫ですか？</summary>
-          <div class="ans">大丈夫です。現地調査・お見積りまで無料で、お断りいただいても構いません。</div>
+          <summary>他社に断られた工事でも大丈夫ですか？</summary>
+          <div class="ans">はい。理由を教えていただければ、対応できるかお伝えします。</div>
         </details>
         <details>
           <summary>対応エリアはどこまでですか？</summary>
-          <div class="ans">大阪府を中心に対応しています。迷われる場合もご相談ください。<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></div>
+          <div class="ans">大阪府を中心に対応しています。<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></div>
         </details>
       </div>
     </div>
@@ -71,4 +55,4 @@
 
   {{related}}
 
-  {{cta:直したい箇所の写真を、1枚送ってください。||対応できるか、おおよその費用感をお伝えします。}}
+  {{cta:直したい箇所の写真を、1枚。||対応できるか、すぐお伝えします。}}

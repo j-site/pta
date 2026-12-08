@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>建築工事・リフォーム・原状回復｜大阪の株式会社Crastore</title>
-<meta name="description" content="大阪の建築工事・リフォームなら株式会社Crastore。内装・外装、水まわり、原状回復、壁一か所の部分補修まで。他社で断られた工事もご相談ください。写真1枚から無料でお見積り。">
+<title>リフォーム・修繕（内装・外壁・屋根・原状回復）｜大阪の株式会社Crastore</title>
+<meta name="description" content="大阪のリフォーム・修繕なら株式会社Crastore。クロス・床、外壁・塗装、屋根・雨漏り、原状回復、部分補修、店舗の内装まで、建物のことは何でもご相談ください。見積り無料。">
 <style>body{margin:0}</style>
 </head>
 <body>
 <!-- wp:html -->
 <!-- ============================================================
-  株式会社Crastore ホームページ ／ 建築工事・リフォーム
+  株式会社Crastore ホームページ ／ リフォーム・修繕
   公開URL : https://crastore.xyz/building/
-  ページタイトル : 建築工事・リフォーム
+  ページタイトル : リフォーム・修繕
   URLスラッグ   : building
 
   ▼ 検索結果に出る文言（SEOプラグインや「抜粋」欄があれば設定）
-  タイトル : 建築工事・リフォーム・原状回復｜大阪の株式会社Crastore
-  説明文   : 大阪の建築工事・リフォームなら株式会社Crastore。内装・外装、水まわり、原状回復、壁一か所の部分補修まで。他社で断られた工事もご相談ください。写真1枚から無料でお見積り。
+  タイトル : リフォーム・修繕（内装・外壁・屋根・原状回復）｜大阪の株式会社Crastore
+  説明文   : 大阪のリフォーム・修繕なら株式会社Crastore。クロス・床、外壁・塗装、屋根・雨漏り、原状回復、部分補修、店舗の内装まで、建物のことは何でもご相談ください。見積り無料。
 
   このファイルは build.py で自動生成しています。直接直さず src/ を直して作り直してください。
   「要確認」で検索すると、事実の確認・追記が必要な箇所が見つかります。
@@ -852,6 +852,59 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   #crastore-lp .short-list, #crastore-lp .short-list.four { grid-template-columns: 1fr; }
 }
 #crastore-lp .steps3.col { margin-top: 0; grid-template-columns: 1fr; }
+
+/* =====================================================================
+   2026年12月 設備・大工工事を主役にした版
+   ===================================================================== */
+#crastore-lp .hero-main h1 { font-size: clamp(36px, 6.6vw, 76px); line-height: 1.35; }
+#crastore-lp .hero-main .hero-lead { font-size: clamp(17px, 2vw, 22px); color: #e3e7ec; font-weight: 500; }
+
+#crastore-lp .promise { background: var(--accent-btn); color: #fff; }
+#crastore-lp .promise ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; padding-top: 18px; padding-bottom: 18px; }
+#crastore-lp .promise li { font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+#crastore-lp .promise b { font-size: 22px; font-weight: 900; margin: 0 2px; }
+
+#crastore-lp .main-svc { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#crastore-lp .msvc { display: block; border-radius: var(--radius); overflow: hidden; background: var(--paper); border: 1px solid var(--line); transition: box-shadow .25s, transform .25s; }
+#crastore-lp .msvc:hover { box-shadow: 0 18px 44px rgba(20,23,28,.14); transform: translateY(-4px); }
+#crastore-lp .msvc .ph { border-radius: 0; aspect-ratio: 16 / 10; }
+#crastore-lp .msvc-body { padding: 24px 28px 28px; }
+#crastore-lp .msvc h3 { font-family: var(--font-head); font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; letter-spacing: .04em; line-height: 1.35; margin-top: 2px; }
+#crastore-lp .msvc .eyebrow { font-size: 22px; letter-spacing: .05em; }
+#crastore-lp .msvc .kw { margin-top: 8px; font-size: 15px; color: var(--muted); }
+#crastore-lp .msvc .go { display: inline-flex; gap: 10px; margin-top: 16px; font-weight: 700; color: var(--accent-deep); }
+#crastore-lp .msvc .go::after { content: "→"; font-family: var(--font-en); transition: transform .2s; }
+#crastore-lp .msvc:hover .go::after { transform: translateX(5px); }
+
+#crastore-lp .others { margin-top: 28px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+#crastore-lp .others a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 10px;
+  font-weight: 700; font-size: 15px; line-height: 1.4; height: 100%; transition: border-color .2s, transform .2s;
+}
+#crastore-lp .others a:hover { border-color: var(--accent); transform: translateY(-2px); }
+#crastore-lp .others em {
+  font-style: normal; font-family: var(--font-en); font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  background: var(--accent-deep); color: #fff; border-radius: 4px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px;
+}
+
+@media (max-width: 900px) {
+  #crastore-lp .main-svc { grid-template-columns: 1fr; gap: 20px; }
+  #crastore-lp .others { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  #crastore-lp .others { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #crastore-lp .others a { flex-direction: row; justify-content: flex-start; text-align: left; padding: 14px 14px; font-size: 14px; }
+  #crastore-lp .others .svc-icon { width: 38px; height: 38px; }
+  #crastore-lp .others .svc-icon svg { width: 21px; height: 21px; }
+  #crastore-lp .promise ul { gap: 4px 20px; }
+  #crastore-lp .promise li { font-size: 14px; }
+  #crastore-lp .promise b { font-size: 18px; }
+  #crastore-lp .msvc-body { padding: 18px 20px 22px; }
+}
+#crastore-lp .cat-tag { justify-self: start; }
+#crastore-lp .others a { position: relative; }
+#crastore-lp .others em { position: absolute; top: 8px; right: 8px; margin: 0; }
 </style>
 
 <div id="crastore-lp">
@@ -861,11 +914,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     <a href="index.html" class="logotype" aria-label="株式会社Crastore ホーム">CRA<span class="s">S</span>TORE</a>
     <button class="menu-btn" id="clMenuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="clGnav"><span></span><span></span><span></span></button>
     <nav class="gnav" id="clGnav" aria-label="メインメニュー">
-      <a href="building.html" aria-current="page">建築</a>
-      <a href="fire-insurance.html">火災保険</a>
-      <a href="ship-interior.html">船の内装</a>
-      <a href="rust-proofing.html">錆止め</a>
-      <a href="deodorize.html">除菌・消臭</a>
+      <a href="equipment.html">給湯器・設備</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html" aria-current="page">リフォーム・修繕</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
       <a class="head-tel" href="tel:05037003996">
@@ -881,9 +932,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 
   <section class="hero sub-hero" id="top" aria-labelledby="heroTitle">
     <div class="wrap hero-inner">
-      <p class="hero-en" aria-hidden="true">BUILDING</p><nav class="crumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>建築工事・リフォーム</span></nav>
-      <h1 id="heroTitle">建築工事・リフォーム</h1>
-      <p class="hero-lead">壁のキズ1枚から、他社で断られた工事まで。</p>
+      <p class="hero-en" aria-hidden="true">REFORM</p><nav class="crumb" aria-label="パンくずリスト"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span>リフォーム・修繕</span></nav>
+      <h1 id="heroTitle">リフォーム・修繕</h1>
+      <p class="hero-lead">建物のことは、何でもご相談ください。</p>
       <div class="hero-actions">
         <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="btn-tel-hero" href="tel:05037003996"><span class="num">050-3700-3996</span><span class="sub">受付 9:00〜17:00</span></a>
@@ -891,33 +942,21 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
   </section>
 
-  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#works">対応できる工事</a></li><li><a href="#refused">他社で断られた工事も、ご相談ください</a></li><li><a href="#flow">ご依頼の流れ</a></li><li><a href="#faq">よくあるご質問</a></li></ol></div></nav>
+  <nav class="toc" aria-label="このページの内容"><div class="wrap"><p class="toc-h">CONTENTS</p><ol><li><a href="#works">対応できる工事</a></li><li><a href="#flow">ご依頼の流れ</a></li><li><a href="#faq">よくあるご質問</a></li></ol></div></nav>
 
   <section id="works" aria-labelledby="worksTitle">
     <div class="wrap">
-      <p class="sec-label">Works</p>
+      <p class="sec-label">Reform</p>
       <h2 class="sec-title" id="worksTitle">対応できる工事</h2>
       <!-- ▼要確認: 実際に対応する工事だけを残してください -->
       <div class="tiles">
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>内装リフォーム</h3><p>クロス・床・建具の交換</p></div>
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>外装・屋根の補修</h3><p>ひび・雨漏り・雨樋</p></div>
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>水まわり</h3><p>浴室・トイレ・キッチン</p></div>
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>原状回復</h3><p>賃貸物件の退去後に</p></div>
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>部分補修</h3><p>穴・キズ・へこみ一か所から</p></div>
-        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg></figure><h3>店舗の内装</h3><p>店舗・事務所の改装</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M9 11h6M9 15h6"/></svg></figure><h3>クロス・床</h3><p>張り替え</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="14" height="5" rx="1"/><path d="M18 5h2v5h-8v3"/><rect x="10.5" y="13" width="3" height="8" rx="1"/></svg></figure><h3>外壁・塗装</h3><p>ひび・剥がれ</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12l10-8 10 8"/><path d="M12 12c1.5 1.8 2 3 2 4a2 2 0 0 1-4 0c0-1 .5-2.2 2-4z"/></svg></figure><h3>屋根・雨漏り</h3><p>瓦・雨樋も</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></svg></figure><h3>原状回復</h3><p>賃貸の退去後に</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4a4 4 0 0 0-4.7 5.3L4 15.6 8.4 20l6.3-6.3A4 4 0 0 0 20 9l-2.5 2.5-3-3L17 6a4 4 0 0 0-2-2z"/></svg></figure><h3>部分補修</h3><p>穴・キズ一か所から</p></div>
+        <div class="tile reveal"><figure class="ph ph-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/></svg></figure><h3>店舗の内装</h3><p>店舗・事務所</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="soft" id="refused" aria-labelledby="refusedTitle">
-    <div class="wrap">
-      <p class="sec-label">Refused?</p>
-      <h2 class="sec-title" id="refusedTitle">他社で断られた工事も、ご相談ください</h2>
-      <ul class="short-list">
-        <li class="reveal"><b>小さな工事も受けます</b><small>「規模が小さい」と断られた方へ</small></li>
-        <li class="reveal"><b>工種が多くてもまとめて</b><small>解体から仕上げまで一社で</small></li>
-        <li class="reveal"><b>保険が絡む修繕も</b><small>被害の調査・書類づくりから</small></li>
-      </ul>
       <div class="ins-banner reveal">
         <div>
           <p class="t">台風・大雨の被害は、火災保険の対象になることも。</p>
@@ -925,7 +964,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
         <a class="go" href="fire-insurance.html">火災保険を使った修繕 →</a>
       </div>
       <div class="sec-cta">
-        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">建物の修繕を相談する（無料）<span class="sr-only">（別ウィンドウで開きます）</span></a>
+        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">リフォーム・修繕を相談する（無料）<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <p class="line-cta"><span>ちょっと聞きたいだけなら、LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       </div>
     </div>
@@ -949,16 +988,12 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <h2 class="sec-title" id="faqTitle">よくあるご質問</h2>
       <div class="faq-list">
         <details>
-          <summary>壁の穴一か所だけでも頼めますか？</summary>
-          <div class="ans">はい。小さな工事でもお受けします。</div>
-        </details>
-        <details>
-          <summary>見積りだけでも大丈夫ですか？</summary>
-          <div class="ans">大丈夫です。現地調査・お見積りまで無料で、お断りいただいても構いません。</div>
+          <summary>他社に断られた工事でも大丈夫ですか？</summary>
+          <div class="ans">はい。理由を教えていただければ、対応できるかお伝えします。</div>
         </details>
         <details>
           <summary>対応エリアはどこまでですか？</summary>
-          <div class="ans">大阪府を中心に対応しています。迷われる場合もご相談ください。<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></div>
+          <div class="ans">大阪府を中心に対応しています。<!-- ▼要確認: 実際の対応範囲に合わせて書き換えてください --></div>
         </details>
       </div>
     </div>
@@ -967,12 +1002,14 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="related-sec" aria-labelledby="relTitle">
     <div class="wrap">
       <p class="sec-label">Other Services</p>
-      <h2 class="sec-title" id="relTitle">ほかの事業も、ひとつの窓口で</h2>
+      <h2 class="sec-title" id="relTitle">建物のことは、まとめてどうぞ</h2>
       <div class="related">
+        <a href="equipment.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="15" rx="2"/><path d="M12 7c1.6 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .5-2 2-3.7z"/><path d="M9 21v-3M15 21v-3"/></svg></span><span>給湯器・設備の交換<small>給湯器・トイレ・キッチン・浴室</small></span></a>
+        <a href="carpentry.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3h5l3 3v3h-3l-2-2"/><path d="M15 7L5 17a2.1 2.1 0 0 0 3 3l10-10"/></svg></span><span>大工工事<small>間取り変更・造作・建具・床</small></span></a>
         <a href="fire-insurance.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 0 4 0"/></svg></span><span>火災保険を使った修繕<small>台風・雨漏りの被害の修繕</small></span></a>
-        <a href="ship-interior.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg></span><span>船の内装工事<small>船室の床・壁・天井、外部の工事</small></span></a>
         <a href="rust-proofing.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><span>錆止め<small>5,500円／㎡（税込6,050円）</small></span></a>
         <a href="deodorize.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></span><span>室内の除菌・消臭<small>タバコ・ペット・カビの臭い</small></span></a>
+        <a href="ship-interior.html"><span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15h20l-3 5H5z"/><path d="M12 3v12"/><path d="M12 4l7 8h-7"/></svg></span><span>船の内装工事<small>船室の床・壁・天井、外部の工事</small></span></a>
       </div>
     </div>
   </section>
@@ -980,10 +1017,10 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   <section class="contact" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <p class="sec-label">Contact</p>
-      <h2 class="sec-title" id="contactTitle">直したい箇所の写真を、1枚送ってください。</h2>
-      <p class="sec-lead">対応できるか、おおよその費用感をお伝えします。</p>
+      <h2 class="sec-title" id="contactTitle">直したい箇所の写真を、1枚。</h2>
+      <p class="sec-lead">対応できるか、すぐお伝えします。</p>
       <div class="contact-actions">
-        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り（24時間受付）<span class="sr-only">（別ウィンドウで開きます）</span></a>
+        <a class="btn-primary" href="https://staffpro.jp/" target="_blank" rel="noopener">写真を送って無料見積り<span class="sr-only">（別ウィンドウで開きます）</span></a>
         <a class="contact-tel" href="tel:05037003996">
           <span class="num">050-3700-3996</span>
           <span class="hours">受付 9:00〜17:00</span>
@@ -991,9 +1028,9 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       </div>
       <p class="line-cta"><span>LINEでも気軽にどうぞ。</span><a href="https://lin.ee/qeO2S0T" target="_blank" rel="noopener"><img src="https://scdn.line-apps.com/n/line_add_friends/btn/ja.png" alt="LINEで友だち追加" height="36" border="0"></a></p>
       <p class="cta-note">
-        <span><span class="ck" aria-hidden="true">✓</span>相談・現地調査・見積りまで無料</span>
-        <span><span class="ck" aria-hidden="true">✓</span>見積り後のお断りOK</span>
-        <span><span class="ck" aria-hidden="true">✓</span>しつこい営業なし</span>
+        <span><span class="ck" aria-hidden="true">✓</span>24時間受付</span>
+        <span><span class="ck" aria-hidden="true">✓</span>見積りまで無料</span>
+        <span><span class="ck" aria-hidden="true">✓</span>お断りOK</span>
       </p>
     </div>
   </section>
@@ -1013,11 +1050,13 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
     </div>
     <nav class="footer-nav" aria-label="フッターメニュー">
       <a href="index.html">ホーム</a>
-      <a href="building.html">建築工事・リフォーム</a>
+      <a href="equipment.html">給湯器・設備の交換</a>
+      <a href="carpentry.html">大工工事</a>
+      <a href="building.html">リフォーム・修繕</a>
       <a href="fire-insurance.html">火災保険を使った修繕</a>
-      <a href="ship-interior.html">船の内装工事</a>
       <a href="rust-proofing.html">錆止め</a>
       <a href="deodorize.html">室内の除菌・消臭</a>
+      <a href="ship-interior.html">船の内装工事</a>
       <a href="company.html">会社概要</a>
       <a href="contact.html">お問い合わせ</a>
     </nav>
@@ -1039,8 +1078,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   "@graph": [
     {
       "@type": "Service",
-      "name": "建築工事・リフォーム",
-      "description": "大阪の建築工事・リフォームなら株式会社Crastore。内装・外装、水まわり、原状回復、壁一か所の部分補修まで。他社で断られた工事もご相談ください。写真1枚から無料でお見積り。",
+      "name": "リフォーム・修繕",
+      "description": "大阪のリフォーム・修繕なら株式会社Crastore。クロス・床、外壁・塗装、屋根・雨漏り、原状回復、部分補修、店舗の内装まで、建物のことは何でもご相談ください。見積り無料。",
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "大阪府"
@@ -1082,7 +1121,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "建築工事・リフォーム",
+          "name": "リフォーム・修繕",
           "item": "building.html"
         }
       ]
