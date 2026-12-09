@@ -1,6 +1,6 @@
 # 引き継ぎメモ：株式会社Crastore ホームページ作り直し
 
-最終更新：2026年12月9日
+最終更新：2026年12月9日（SSL対応・自動更新の検討を追記）
 
 ---
 
@@ -82,6 +82,17 @@ web/crastore/
 - 参考サイト：鈴木建設（https://www.suzuki-asahi.jp/）の構成（英字の大見出し＋日本語小見出し、写真中心）。文章やロゴは流用しない
 - ユーザーは毎回「差し替え用HTML全文」を求める → `dist/` のファイルを送れば良い
 - 単品のチケット販売は反響がなく廃止済み。NINSHO は削除済み
+
+## 4.5 2026年12月9日の作業
+
+- ロリポップで無料独自SSLを設定（crastore.xyz / www.crastore.xyz とも「SSL保護有効」）
+- WordPressの「WordPressアドレス」「サイトアドレス」を https://crastore.xyz に変更済み。http は https へ301転送される
+- REST API経由の自動更新を試みたが、アプリケーションパスワードの認証ヘッダーがWordPressまで届かず断念
+  （.htaccess に SetEnvIf / CGIPassAuth を追加、海外アタックガードを一時無効にしても rest_not_logged_in のまま）。
+  → **ユーザーの判断で、これまで通り貼り付け用ファイルを送る方式で継続**
+- 後片付けとしてユーザーにお願いしたこと：海外アタックガードを有効に戻す、アプリケーションパスワード（Claude/Claude2）を取り消す
+- WordPress上の既存固定ページ：Home（ID 434, スラッグ h）、船の内装工事（452, ship-interior）、renovation（32）、
+  「住宅のリースハック」とは（163）、会社情報（2, sample-page）、サポート（3, privacy-policy）
 
 ## 5. 未解決・要確認（ユーザーからの回答待ち）
 
