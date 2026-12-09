@@ -161,7 +161,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   margin-top: 20px; font-size: clamp(15px, 1.6vw, 18px);
   color: #ccd2da; max-width: 32em;
 }
-/* 錆止め（新サービス）の告知バッジ */
+/* 告知バッジ */
 #crastore-lp .hero-news {
   margin-top: 24px; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
   background: rgba(240,131,0,.12); border: 1px solid rgba(240,131,0,.45);
@@ -275,7 +275,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 }
 #crastore-lp .sub-lead { margin-top: 10px; color: var(--muted); max-width: 40em; }
 
-/* ===== 錆止め：一般的な方法との比較 ===== */
+/* ===== 比較ブロック ===== */
 #crastore-lp .compare { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 #crastore-lp .compare > div { border-radius: var(--radius); padding: 26px 26px; }
 #crastore-lp .compare .them { background: var(--paper); border: 1px solid var(--line); }
@@ -285,7 +285,7 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
 #crastore-lp .compare h4 { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: .04em; line-height: 1.55; margin: 6px 0 10px; }
 #crastore-lp .compare p { font-size: 15px; color: var(--muted); line-height: 1.85; }
 
-/* ===== 錆止め：価格パネルと流れ ===== */
+/* ===== 価格パネルと流れ ===== */
 #crastore-lp .rust-grid { margin-top: 30px; display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: start; }
 #crastore-lp .price-panel {
   background: var(--ink); color: #fff; border-radius: var(--radius); padding: 30px 30px 26px;
@@ -911,6 +911,8 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
   #crastore-lp .trades li { padding: 14px 6px; }
   #crastore-lp .trades b { font-size: 14px; }
 }
+#crastore-lp .others.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 560px) { #crastore-lp .others.three { grid-template-columns: 1fr; } }
 </style>
 
 <div id="crastore-lp">
@@ -1038,7 +1040,6 @@ body.admin-bar #crastore-lp .cl-header { top: 32px; }
       <a href="https://crastore.xyz/">ホーム</a>
       <a href="https://crastore.xyz/building/">リフォーム工事</a>
       <a href="https://crastore.xyz/fire-insurance/">火災保険を使った修繕</a>
-      <a href="https://crastore.xyz/rust-proofing/">錆止め</a>
       <a href="https://crastore.xyz/deodorize/">室内の除菌・消臭</a>
       <a href="https://crastore.xyz/ship-interior/">船の内装工事</a>
       <a href="https://crastore.xyz/company/">会社概要</a>

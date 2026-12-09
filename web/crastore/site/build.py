@@ -40,10 +40,6 @@ PAGES = [
          title="火災保険を使った修繕（台風・雨漏り）｜大阪の株式会社Crastore",
          desc="台風・大雨・雪などで壊れた屋根・外壁・雨樋の修繕。保険金を決めるのは保険会社です。株式会社Crastoreは被害調査と、事実に基づく写真・所見・修理見積書の作成、施工を行います。成功報酬はいただきません。",
          service="火災保険を活用した建物の修繕"),
-    dict(key="rust-proofing", slug="rust-proofing", nav=None, name="錆止め",
-         title="錆止め工事 5,500円/㎡（税別）｜錆を変化させて再発を抑える｜株式会社Crastore",
-         desc="塗装の下塗りではなく、錆そのものを変化させて再発を抑える錆止め。鉄骨階段・手すり・門扉・トタン屋根などに。錆止めだけのご依頼OK。1㎡あたり5,500円（税込6,050円）。大阪の株式会社Crastore。",
-         service="錆止め施工"),
     dict(key="deodorize", slug="deodorize", nav=None, name="室内の除菌・消臭",
          title="室内の除菌・消臭（タバコ・ペット・カビの臭い）｜大阪の株式会社Crastore",
          desc="壁紙や床に染みついたタバコ・ペット・カビの臭い、退去後や長く閉め切った部屋の除菌・消臭。原因と建材の状態を確認して方法をご提案し、必要に応じて内装工事と組み合わせます。大阪の株式会社Crastore。",
@@ -63,7 +59,7 @@ BY_KEY = {p["key"]: p for p in PAGES}
 
 # 各ページの英字見出し（ページ上部に大きく表示）
 EN = {"building": "REFORM", "fire-insurance": "INSURANCE", "ship-interior": "MARINE",
-      "rust-proofing": "RUST PROOFING", "deodorize": "DEODORIZE", "company": "COMPANY", "contact": "CONTACT"}
+      "deodorize": "DEODORIZE", "company": "COMPANY", "contact": "CONTACT"}
 
 # ▼写真：WordPressの「メディア」にアップロードした画像のURLを入れると、その場所に写真が入ります。
 #   空のままなら、写真の代わりにデザインされた図版を表示します（空白にはなりません）。
@@ -72,18 +68,16 @@ PHOTOS = {
     "hero": [],
     "building": "",
     "ship-interior": "",
-    "rust-proofing": "",
     "deodorize": "",
     "fire-insurance": "",
     "company": "",
-    # 各ページの工事タイル（building-1〜6 はトップとリフォーム工事ページの設備6枚、ship-interior-1〜6、rust-proofing-1〜6、deodorize-1〜6、fire-insurance-1〜6）
+    # 各ページの工事タイル（building-1〜6 はトップとリフォーム工事ページの設備6枚、ship-interior-1〜6、deodorize-1〜6、fire-insurance-1〜6）
     # 例: "building-1": "https://crastore.xyz/wp-content/uploads/2026/12/naisou.jpg",
 }
 
 # ▼お知らせ（新しいものを上に）。(日付, 区分, 本文, リンク先ページのキー or None)
 NEWS = [
     ("2026.12", "お知らせ", "ホームページをリニューアルしました。", None),  # 要確認: 公開日に合わせて日付を変更
-    ("2026.11", "新サービス", "錆止め施工を始めました（5,500円／㎡・税込6,050円）。", "rust-proofing"),  # 要確認: 開始日
 ]
 
 # ▼施工事例（写真がそろったら追加）。1件あると、トップページに「施工事例」欄が自動で表示されます。
@@ -237,13 +231,12 @@ RELATED_TEXT = {
     "building": "設備の交換から内装・外装まで",
     "fire-insurance": "台風・雨漏りの被害の修繕",
     "ship-interior": "船室の床・壁・天井、外部の工事",
-    "rust-proofing": "5,500円／㎡（税込6,050円）",
     "deodorize": "タバコ・ペット・カビの臭い",
 }
 
 
 def related(current):
-    keys = [k for k in ("building", "fire-insurance", "rust-proofing", "deodorize", "ship-interior") if k != current]
+    keys = [k for k in ("building", "fire-insurance", "deodorize", "ship-interior") if k != current]
     items = "\n".join(
         f'        <a href="{url(k)}">{icon(k)}<span>{BY_KEY[k]["name"]}<small>{RELATED_TEXT[k]}</small></span></a>'
         for k in keys)

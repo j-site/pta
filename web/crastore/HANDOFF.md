@@ -36,14 +36,13 @@ web/crastore/HANDOFF.md を最初に読んで、現状と方針を把握して�
 | ホーム | `site/dist/wp-home.html` | （表示設定でホームページに指定） |
 | リフォーム工事 | `site/dist/wp-building.html` | `building` |
 | 火災保険を使った修繕 | `site/dist/wp-fire-insurance.html` | `fire-insurance` |
-| 錆止め | `site/dist/wp-rust-proofing.html` | `rust-proofing` |
 | 室内の除菌・消臭 | `site/dist/wp-deodorize.html` | `deodorize` |
 | 船の内装工事 | `site/dist/wp-ship-interior.html` | `ship-interior` |
 | 会社概要 | `site/dist/wp-company.html` | `company` |
 | お問い合わせ | `site/dist/wp-contact.html` | `contact` |
 
 - メニュー：リフォーム工事／そのほかの工事（トップの #others）／会社概要／お問い合わせ
-- トップの並び：ヒーロー「建物のことなら、まずCrastore。」→ オレンジ帯（写真1枚で見積り／見積りまで無料／他社で断られた工事もOK）→ リフォーム工事（設備6タイル＋6業種アイコン）→ そのほかの工事（火災保険・錆止め・除菌消臭・船の内装）→ お知らせ → お問い合わせ
+- トップの並び：ヒーロー「建物のことなら、まずCrastore。」→ オレンジ帯（写真1枚で見積り／見積りまで無料／他社で断られた工事もOK）→ リフォーム工事（設備6タイル＋6業種アイコン）→ そのほかの工事（火災保険・除菌消臭・船の内装）→ お知らせ → お問い合わせ
 - 設備6タイル：給湯器／トイレ／キッチン／浴室／洗面台／水栓・蛇口
 - 6業種：大工・電気・設備・クロス・塗装・左官
 - 問い合わせ導線：フォーム（staffpro）・LINE・電話。スマホは画面下に3ボタン常時表示
@@ -93,6 +92,9 @@ web/crastore/
 - 後片付けとしてユーザーにお願いしたこと：海外アタックガードを有効に戻す、アプリケーションパスワード（Claude/Claude2）を取り消す
 - WordPress上の既存固定ページ：Home（ID 434, スラッグ h）、船の内装工事（452, ship-interior）、renovation（32）、
   「住宅のリースハック」とは（163）、会社情報（2, sample-page）、サポート（3, privacy-policy）
+
+- **錆止めは廃止**（ユーザー指示、2026年12月9日）。ページ・トップの項目・お知らせ・会社概要から削除済み。
+  以下の記載に錆止めが残っていても、過去の経緯として読むこと
 
 ## 5. 未解決・要確認（ユーザーからの回答待ち）
 

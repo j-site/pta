@@ -12,7 +12,6 @@ URLスラッグはページ間のリンクと一致させる必要があるた�
 | ホーム | `wp-home.html` | （自由。表示設定でホームページに指定） |
 | リフォーム工事 | `wp-building.html` | `building` |
 | 火災保険を使った修繕 | `wp-fire-insurance.html` | `fire-insurance` |
-| 錆止め | `wp-rust-proofing.html` | `rust-proofing` |
 | 室内の除菌・消臭 | `wp-deodorize.html` | `deodorize` |
 | 船の内装工事 | `wp-ship-interior.html` | `ship-interior` |
 | 会社概要 | `wp-company.html` | `company` |
